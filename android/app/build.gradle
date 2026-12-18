@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' }
+// İmza bilgileri depoda tutulmaz: android/keystore.properties dosyasından okunur (bkz. README)
+def ksProps = new Properties()
+def ksFile = rootProject.file("keystore.properties")
+if (ksFile.exists()) ksFile.withInputStream { ksProps.load(it) }
+android {
+    namespace 'com.kidsenglish.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.kidsenglish.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 8
+        versionName "8.0"
+    }
+    signingConfigs {
+        release {
+            if (ksProps["storeFile"]) {
+                storeFile rootProject.file(ksProps["storeFile"])
+                storePassword ksProps["storePassword"]
+                keyAlias ksProps["keyAlias"]
+                keyPassword ksProps["keyPassword"]
+            }
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

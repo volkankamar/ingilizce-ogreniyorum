@@ -1,0 +1,10 @@
+# İmza anahtarı ve şifreleri ASLA depoya girmez
+*.jks
+*.keystore
+keystore.properties
+# Derleme çıktıları
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties
+*.apk
