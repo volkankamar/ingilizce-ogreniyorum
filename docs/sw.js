@@ -1,6 +1,6 @@
 // İnternetsiz çalışma: tüm dosyalar ilk açılışta cihaza kaydedilir.
 // Yeni sürüm yayınlarken VERSION değerini değiştirin.
-const VERSION = "ingilizce-v9";
+const VERSION = "ingilizce-v10";
 const FILES = ["./", "./index.html", "./data.js", "./scenes.js", "./cartoons.js", "./books.js", "./hardbooks.js", "./exams.js", "./talk.js", "./app.js",
   "./manifest.webmanifest", "./icons/apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });

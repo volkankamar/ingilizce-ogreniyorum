@@ -488,6 +488,22 @@
   .tk-opt.wrong .tk-pick { animation: shake .4s; } .tk-opt.used .tk-pick { opacity: .45; text-decoration: line-through; }
   .tk-phr { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 14px; }
   .tk-phr button { background: #F1EDFF; border-radius: 12px; padding: 8px 12px; font-weight: 800; color: #4A3F72; }
+  /* ===== Tablet ===== */
+  /* Geniş ekran: okuma ve soru sütunlarını büyüt */
+  @media (min-width: 900px) {
+    .steps, .panel, .progress, .tk-stage, .tk-log, .tk-ans, .book-wrap { max-width: 780px; }
+    .panel .opt { font-size: 72px; } .opts.words .opt { font-size: 28px; }
+    .bub p { font-size: 23px; } .tk-opt .tk-pick { font-size: 22px; }
+    .ex-passage { font-size: 24px; } .ex-list .opt { font-size: 22px; }
+  }
+  /* Yatay tablet: sahneler ekran yüksekliğine sığsın, kontroller görünür kalsın */
+  @media (orientation: landscape) and (max-height: 900px) and (min-width: 900px) {
+    .stage { height: calc(100vh - 250px); min-height: 300px; }
+    .stage.cartoon { height: calc(100vh - 345px); min-height: 260px; }
+    .bk-stage { height: calc(100vh - 500px); min-height: 170px; }
+    .memgrid { max-width: min(640px, calc((100vh - 180px) * 1.2)); }
+    .tk-stage { padding: 8px 14px; } .tk-face { font-size: 52px; } .tk-pic { font-size: 56px; }
+  }
 </style>
 </head>
 <body>
