@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Vision board atölyesi</title>
+<meta name="claude:search" content="Türkçe vision board (hayal panosu) tasarım aracı. Hazır sticker'lar panoya eklenir, kendi yazıları ve fotoğraflar yerleştirilir, sonuç baskıya hazır PDF veya PNG olarak indirilir. Mor üst çubuk, solda araç paneli, ortada düzenlenebilir sayfa. Collage maker, sticker editor, Canva benzeri.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="stil.css"></head><body>
+<header><h1>Vision board atölyesi</h1>
+<div class="ust"><button id="geri" aria-label="Geri al" title="Geri al"><svg viewBox="0 0 24 24"><path d="M9 6 4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3"/></svg></button>
+<button id="ileri" aria-label="Yinele" title="Yinele"><svg viewBox="0 0 24 24"><path d="m15 6 5 5-5 5M20 11H10a5 5 0 0 0 0 10h3"/></svg></button>
+<button id="yeni">Yeni pano</button><button id="indir" class="ana">İndir</button></div></header>
+<main>
+<section id="sahne"><canvas id="tuval" tabindex="0" aria-label="Pano. Öğeyi seçip sürükleyin; ok tuşları taşır, Delete siler."></canvas>
+<div id="arac" hidden><button data-is="one">Öne</button><button data-is="arkaya">Arkaya</button><button data-is="kopya">Çoğalt</button><button data-is="sil">Sil</button></div></section>
+<aside><nav role="tablist">
+<button role="tab" data-p="sticker">Sticker</button><button role="tab" data-p="yazi">Yazı</button><button role="tab" data-p="foto">Fotoğraf</button><button role="tab" data-p="sayfa">Sayfa</button></nav>
+<div class="p" id="p-sticker"><div class="satir" id="kategoriler"></div><div id="liste"></div></div>
+<div class="p" id="p-yazi" hidden>
+<label for="metin">Yazınız</label><textarea id="metin" rows="3" maxlength="400" placeholder="Hayalini yaz…"></textarea>
+<button id="yaziekle" class="ana genis">Panoya yeni yazı ekle</button>
+<label>Yazı tipi</label><div id="fontlar"></div>
+<label>Yazı rengi</label><div class="renkler" id="r-yazi"></div>
+<label>Etiket zemini</label><div class="renkler" id="r-zemin"></div>
+<label>Hizalama</label><div class="satir" id="hiza"><button data-h="left">Sol</button><button data-h="center">Orta</button><button data-h="right">Sağ</button></div>
+<label>Hazır cümleler</label><div class="satir" id="hazir"></div></div>
+<div class="p" id="p-foto" hidden><label for="dosya" class="yukle">Fotoğraf seç<input id="dosya" type="file" accept="image/*" multiple></label>
+<p>Fotoğraflar yalnızca bu cihazda kalır, hiçbir yere gönderilmez.</p>
+<label>Seçili fotoğrafın çerçevesi</label><div class="satir" id="cerceve"><button data-c="yok">Düz</button><button data-c="beyaz">Beyaz kenar</button><button data-c="oval">Yumuşak köşe</button><button data-c="daire">Daire</button></div></div>
+<div class="p" id="p-sayfa" hidden><label>Boyut</label><div class="satir" id="boyut"></div><label>Zemin rengi</label><div class="renkler" id="r-sayfa"></div></div>
+</aside></main>
+<div id="mesaj" role="status"></div>
+<dialog id="d-indir"><h2>Panoyu indir</h2>
+<label class="tik"><input type="checkbox" id="tasma"> Matbaa için 3 mm taşma payı ekle</label>
+<button id="pdf" class="ana genis">PDF indir (baskı için)</button><button id="png" class="genis">PNG indir (resim olarak)</button><button class="genis sade" data-kapat>Vazgeç</button></dialog>
+<dialog id="d-yeni"><h2>Yeni pano açılsın mı?</h2><p>Şu anki pano silinir. Saklamak istiyorsanız önce indirin.</p><button id="yenievet" class="ana genis">Sil ve boş pano aç</button><button class="genis sade" data-kapat>Vazgeç</button></dialog>
+<script src="tasarimlar/liste.js"></script><script src="uygulama.js"></script></body></html>
