@@ -10,6 +10,7 @@ mikrofonla karşılıklı konuşma.
 |---|---|
 | `docs/` | Uygulamanın kendisi (HTML/JS). iPad sürümü olarak GitHub Pages ile buradan yayınlanır. |
 | `android/` | Aynı uygulamayı APK olarak paketleyen Android projesi. `app/src/main/assets/` içine `docs/` dosyaları kopyalanır. |
+| `tiny-museum/` | Ayrı bir uygulama: çocukların anılarını saklayan kişisel Android müzesi. Bkz. [README](tiny-museum/README.md). |
 
 ## iPad'e kurulum
 

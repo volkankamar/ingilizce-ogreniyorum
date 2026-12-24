@@ -1,0 +1,3 @@
+# Bu dosyayı family.properties adıyla kopyalayın. İlk kurulumda oluşturulacak profiller:
+# children=Ad:renk,Ad:renk   (renkler: lilac, sage, blue, rose, sand, terracotta)
+children=Ayşe:lilac,Ali:sage
