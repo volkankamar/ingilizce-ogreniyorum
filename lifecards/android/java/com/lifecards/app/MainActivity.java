@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
@@ -48,6 +49,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        // Yalnızca DEBUG=1 ile derlenen deneme sürümünde açılır
+        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
         web = new WebView(this);
         web.setBackgroundColor(getColor(R.color.bg));
         WebSettings s = web.getSettings();
@@ -200,5 +203,9 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    protected void onDestroy() { web.destroy(); super.onDestroy(); }
+    protected void onDestroy() {
+        setContentView(new View(this)); // WebView, pencereden ayrılmadan yok edilmemeli
+        web.destroy();
+        super.onDestroy();
+    }
 }
