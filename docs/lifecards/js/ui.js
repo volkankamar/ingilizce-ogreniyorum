@@ -2,6 +2,7 @@
 import { html, raw } from "./html.js";
 import { icon } from "./icons.js";
 import { t } from "./i18n.js";
+import { native, nativeSave } from "./native.js";
 import { addPhoto, getPhoto } from "./store.js";
 
 /** data-act (tıklama), data-ch (değişiklik), data-in (yazarken), data-submit (form) → fonksiyon */
@@ -75,6 +76,7 @@ on({ closeSheet: () => closeSheet(false), confirmYes: () => closeSheet(true) });
 
 export function download(name, data, type) {
   if (embedded) return toast(t("err.embedded"));
+  if (native) return nativeSave(name, data instanceof Blob ? data : new Blob([data], { type }));
   const u = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type }));
   const a = Object.assign(document.createElement("a"), { href: u, download: name });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 3e4);

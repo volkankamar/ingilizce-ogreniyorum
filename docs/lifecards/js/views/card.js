@@ -5,9 +5,10 @@ import { state, saveCard, deleteCard, cleanPhotos } from "../store.js";
 import { on, render, sheet, closeSheet, confirmSheet, toast, go, photo, importPhoto, download, fileName, embedded, $ } from "../ui.js";
 import { progress, activePlan, planLetter, spent, findTask, removeTask, task, uid, reuse, duplicate, finish, lastLesson } from "../model.js";
 import { stamp } from "../dates.js";
-import { catOf, allCats, hueOf, needPremium, canAdd, addCard } from "./parts.js";
+import { catOf, allCats, hueOf, needPremium, canAdd, addCard, toCalendar } from "./parts.js";
 import { directions } from "../events/links.js";
-import { ics, googleCal } from "../calendar.js";
+import { googleCal } from "../calendar.js";
+import { native } from "../native.js";
 import { huePick } from "./cards.js";
 
 let cur = null;
@@ -57,7 +58,7 @@ function expenses(c) {
 function whenSheet() {
   const c = cur;
   sheet(t("schedule"), html`<form class="form" data-submit="whenSave"><div class="two"><label>${t("date")}<input type="date" name="date" value="${c.date}"></label><label>${t("time")}<input type="time" name="time" value="${c.time}"></label></div><div class="two"><label>${t("endDate")}<input type="date" name="endDate" value="${c.endDate}"></label><label>${t("repeat")}<select name="repeat">${["", "daily", "weekly"].map((r) => html`<option value="${r}" ${r === c.repeat ? html`selected` : ""}>${t(r ? "repeat." + r : "repeat.none")}</option>`)}</select></label></div><label>${t("place")}<input name="place" value="${c.place}" maxlength="300"></label><button class="btn full">${t("save")}</button></form>
-    <h3>${icon("bell")}${t("w.reminders")}</h3>${c.reminders.length ? html`<ul class="exp">${c.reminders.map((r) => html`<li><span class="${r.fired ? "muted" : ""}">${dateText(r.at.slice(0, 10), r.at.slice(11))}</span><button class="ib sm" data-act="rDel" data-v="${r.id}" aria-label="${t("delete")}">${icon("x")}</button></li>`)}</ul>` : ""}<form class="add" data-submit="rAdd"><input type="datetime-local" name="v" required aria-label="${t("addReminder")}" min="${stamp()}"><button class="ib" aria-label="${t("addReminder")}">${icon("plus")}</button></form><p class="muted small">${t("reminderNote")}</p>
+    <h3>${icon("bell")}${t("w.reminders")}</h3>${c.reminders.length ? html`<ul class="exp">${c.reminders.map((r) => html`<li><span class="${r.fired ? "muted" : ""}">${dateText(r.at.slice(0, 10), r.at.slice(11))}</span><button class="ib sm" data-act="rDel" data-v="${r.id}" aria-label="${t("delete")}">${icon("x")}</button></li>`)}</ul>` : ""}<form class="add" data-submit="rAdd"><input type="datetime-local" name="v" required aria-label="${t("addReminder")}" min="${stamp()}"><button class="ib" aria-label="${t("addReminder")}">${icon("plus")}</button></form><p class="muted small">${t(native ? "reminderNoteApp" : "reminderNote")}</p>
     <div class="row wrap">${c.date ? html`<button class="btn soft sm" data-act="cIcs">${icon("calendar-plus")}${t("toCalendar")}</button><a class="btn soft sm" href="${googleCal(calData(c))}" target="_blank" rel="noopener noreferrer">${t("googleCal")}</a>` : ""}${c.place ? html`<a class="btn soft sm" href="${directions(c.event?.lat != null ? c.event : { place: c.place })}" target="_blank" rel="noopener noreferrer">${icon("navigation")}${t("directions")}</a>` : ""}</div>`);
 }
 const calData = (c) => ({ id: c.id, title: c.title || t("untitled"), start: c.date + (c.time ? "T" + c.time : ""), end: c.endDate, allDay: !c.time, place: c.place, desc: c.note, url: c.links[0]?.url, alarms: c.reminders.filter((r) => !r.fired).map((r) => r.at) });
@@ -102,9 +103,9 @@ on({
   planDel: async (el) => { cur.plans = cur.plans.filter((p) => p.id !== el.dataset.v); if (cur.plan === el.dataset.v) cur.plan = cur.plans[0]?.id || ""; closeSheet(); await save(); },
   when: whenSheet,
   whenSave: async (el) => { const f = el.elements, d = f.date.value, e = f.endDate.value; if (e && (!d || e < d)) return toast(t("err.dates")); if (f.repeat.value !== cur.repeat) cur.rolled = ""; Object.assign(cur, { date: d, time: f.time.value, endDate: e === d ? "" : e, repeat: f.repeat.value, place: f.place.value.trim() }); closeSheet(); await save(); },
-  rAdd: async (el) => { const at = el.v.value.slice(0, 16); if (at <= stamp()) return toast(t("err.past")); cur.reminders.push({ id: uid(), at, fired: false }); cur.reminders.sort((a, b) => a.at.localeCompare(b.at)); await save(); whenSheet(); if (!embedded && "Notification" in window && Notification.permission === "default") Notification.requestPermission(); },
+  rAdd: async (el) => { const at = el.v.value.slice(0, 16); if (at <= stamp()) return toast(t("err.past")); cur.reminders.push({ id: uid(), at, fired: false }); cur.reminders.sort((a, b) => a.at.localeCompare(b.at)); await save(); whenSheet(); native?.askNotifications(); if (!embedded && "Notification" in window && Notification.permission === "default") Notification.requestPermission(); },
   rDel: async (el) => { cur.reminders = cur.reminders.filter((r) => r.id !== el.dataset.v); await save(); whenSheet(); },
-  cIcs: () => download(fileName(cur.title) + ".ics", ics(calData(cur)), "text/calendar"),
+  cIcs: () => toCalendar(calData(cur), fileName(cur.title)),
   menu: () => sheet(cur.title || t("untitled"), html`<div class="menu">${item("look", "palette", t("look"))}${item("cDup", "copy", t("duplicate"))}${item("cReuse", "rotate-ccw", t("reuse"))}${item("cPdf", "file-down", t("pdf"))}${item("cArchive", cur.archived ? "archive-restore" : "archive", cur.archived ? t("unarchive") : t("archive"))}${item("cDel", "trash-2", t("delete"), "danger")}</div>`),
   look: () => sheet(t("look"), html`<span class="lab">${t("color")}</span>${huePick("cHue", hueOf(cur))}<span class="lab">${t("category")}</span><div class="chips wrap">${allCats().map((c) => html`<button class="chip" data-act="cCat" data-v="${c.id}" aria-pressed="${c.id === cur.cat}" style="--c:${c.hue}">${icon(c.icon)}${c.name}</button>`)}</div><label class="btn soft full filebtn">${icon("image")}${t("coverPhoto")}<input type="file" accept="image/*" data-ch="coverAdd"></label>`),
   cHue: async (el) => { cur.hue = Number(el.dataset.v); closeSheet(); await save(); },

@@ -2,15 +2,15 @@ import { html } from "../html.js";
 import { icon } from "../icons.js";
 import { t, dateText, money, countryName } from "../i18n.js";
 import { state, saveFavEvents, saveSettings } from "../store.js";
-import { on, render, sheet, closeSheet, toast, download, fileName, embedded } from "../ui.js";
+import { on, render, sheet, closeSheet, toast, fileName, embedded } from "../ui.js";
 import { filterEvents, planWeekend, RADII, AGES, CATS, DEFAULT_FILTER } from "../events/filter.js";
 import { fetchLive, fetchDemo, isLiveSource } from "../events/service.js";
 import { officialLinks, eventSearch, directions } from "../events/links.js";
 import { findPlaces, KINDS } from "../events/places.js";
 import { locate, choose, place, loadCities } from "../geo.js";
-import { ics, googleCal } from "../calendar.js";
+import { googleCal } from "../calendar.js";
 import { normalizeCard, uid, task } from "../model.js";
-import { chip, seg, empty, kmText, priceText, ageText, eventWhen, eventCard, addCard, canAdd, needPremium, isPremium, fromTemplate } from "./parts.js";
+import { chip, seg, empty, kmText, priceText, ageText, eventWhen, eventCard, addCard, canAdd, needPremium, isPremium, fromTemplate, toCalendar } from "./parts.js";
 import { CATEGORIES } from "../templates.js";
 
 const f = { ...DEFAULT_FILTER, cats: [], ages: [] };
@@ -160,7 +160,7 @@ on({
   fClear: () => { Object.assign(f, DEFAULT_FILTER, { cats: [], ages: [], radius: f.radius, sort: f.sort }); refilter(); },
   evOpen: (el) => { const e = find(el.dataset.v); if (e) eventSheet(e); },
   evFav: async (el) => { const e = find(el.dataset.v); if (!e) return; if (isFav(e)) state.favEvents = state.favEvents.filter((x) => x.id !== e.id); else { const { km, missing, ...clean } = e; state.favEvents.push(clean); } await saveFavEvents(); render(); if (el.dataset.s) eventSheet(e); },
-  evIcs: (el) => { const e = find(el.dataset.v); download(fileName(e.title) + ".ics", ics(calE(e)), "text/calendar"); },
+  evIcs: (el) => { const e = find(el.dataset.v); toCalendar(calE(e), fileName(e.title)); },
   evPlan: async (el) => { const e = find(el.dataset.v); if (!canAdd()) return; closeSheet(); await addCard(eventCard(e)); toast(t("ev.added")); },
   plOk: async (el) => { await saveSettings({ osmOk: true }); closeSheet(); await loadPlaces(el.dataset.v); }, plKind: (el) => loadPlaces(el.dataset.v),
   plAdd: async (el) => { const p = pl.items.find((x) => x.id === el.dataset.v); if (!canAdd()) return; const c = fromTemplate(CATEGORIES.find((x) => x.id === "weekend")); Object.assign(c, { title: p.title || t("pk." + pl.kind), place: p.address || p.title, links: [{ id: uid(), title: p.url ? t("website") : "OpenStreetMap", url: p.url || p.osm }], event: { id: p.id, demo: false, url: "", lat: p.lat, lng: p.lng } }); await addCard(normalizeCard(c)); },

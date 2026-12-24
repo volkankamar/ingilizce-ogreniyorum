@@ -28,6 +28,7 @@ docs/lifecards/            ← Yayınlanan uygulama
 lifecards/
   worker/worker.js         Etkinlik sunucusu: API anahtarları burada gizli kalır
   worker/wrangler.toml     Sunucu ayarları
+  android/                 Android uygulaması (APK) ve build.sh derleyicisi
   tests/                   Otomatik testler
 ```
 
@@ -74,6 +75,16 @@ Bu depo zaten GitHub Pages kullanıyor; `docs/` klasörü ana dala girince uygul
 **Satışa çıkmadan önce** LifeCards'ı ayrı bir depoya ve kendi alan adınıza taşıyın: `docs/lifecards/` ve `lifecards/`
 klasörlerini yeni depoya kopyalamak yeterlidir. Kullanıcı verisi adrese bağlı saklandığı için adresi sonradan
 değiştirmek kullanıcıların kartlarını taşımaz; yedek alıp geri yüklemeleri gerekir. Bu yüzden erken taşıyın.
+
+### Yayınlamadan, yalnızca kendi telefonunuzda (Android APK)
+
+`LifeCards.apk` dosyasını telefona alıp dokunun. Android "bilinmeyen kaynak" izni ister; dosyayı açtığınız uygulamaya
+(Chrome, Dosyalar) bir kez izin verin. Uygulama tamamen telefonun içinden çalışır, hiçbir siteye yüklenmez.
+
+APK'yı yeniden üretmek için: `ANDROID_HOME=/sdk/yolu lifecards/android/build.sh`. Android SDK (platform 34, build-tools 35) ve
+Java 17+ gerekir. `lifecards/android/` içine size verilen `lifecards.jks` ve `keystore.properties` dosyalarını koyun. **Bu iki
+dosyayı depoya yüklemeyin ve kaybetmeyin:** başka anahtarla üretilen sürüm eskisinin üstüne kurulmaz. Yeni sürümde `build.sh`
+içindeki `CODE` değerini bir artırın.
 
 ## 5. Gerçek etkinlik verisini bağlama
 
@@ -124,7 +135,7 @@ gerekmez. Yalnızca API'si, açık verisi veya yazılı izni olan kaynakları ku
 | Kaynakların sınanması | İzmir: 24.12.2026'da canlı denendi, çalışıyor (o gün yalnızca 1 etkinlik vardı; kaynak koordinat vermediği için mesafe "bilinmiyor" görünür). Ticketmaster: anahtar olmadığı için canlı denenmedi, Türkiye kapsamı ayrıca kontrol edilmeli. OpenStreetMap: geliştirme ortamından sunucuya bağlanılamadı, yalnızca örnek yanıtla denendi |
 | Yakındaki mekânlar | Ortak OpenStreetMap sunucusunu kullanır. Küçük ölçek içindir; satışta ücretli/kendi sunucunuzu `overpassUrl` alanına yazın |
 | Ödeme | Yok. Mağaza ve Premium demodur, kilitler cihazda tutulur. Gerçek satış için ödeme sağlayıcısı ve sunucuda doğrulama gerekir |
-| Uygulama kapalıyken bildirim | Yok. Bunun yerine Takvime ekle kullanılır; takvim uyarısı uygulama kapalıyken de gelir |
+| Uygulama kapalıyken bildirim | Android uygulamasında (APK) var. Tarayıcı/PWA sürümünde yok; bunun yerine Takvime ekle kullanılır; takvim uyarısı uygulama kapalıyken de gelir |
 | Cihazlar arası senkronizasyon | Yok. Yedek dosyasıyla taşınır |
 | Cihazdaki verinin korunması | Veriler tarayıcının uygulamaya özel alanında durur, ayrıca şifrelenmez. Parola verilen yedekler AES-256 ile şifrelenir |
 | PDF | Sayfalar görüntü olarak üretilir; metin seçilemez |

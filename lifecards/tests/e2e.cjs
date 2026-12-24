@@ -2,11 +2,11 @@
 const http = require("http"), fs = require("fs"), path = require("path"), assert = require("assert");
 const { chromium } = require("playwright");
 const ROOT = path.join(__dirname, "../../docs"), SHOTS = process.argv[2];
-// Üç bağımsız grup aynı anda çalışır: A kartlar, B keşfet, C mağaza/yedek/çevrimdışı/ekran boyutları
+// Bağımsız gruplar aynı anda çalışır: A kartlar, B keşfet, C mağaza/yedek/çevrimdışı/ekran boyutları, D Android köprüsü
 const GROUP = process.argv[3];
 if (!GROUP) {
   const { spawn } = require("child_process");
-  Promise.all(["A", "B", "C"].map((g) => new Promise((ok) => { let o = ""; const c = spawn(process.execPath, [__filename, SHOTS || "", g]); c.stdout.on("data", (d) => (o += d)); c.stderr.on("data", (d) => (o += d)); c.on("close", (x) => { console.log(`── ${g}\n${o}`); ok(x); }); }))).then((r) => { process.exitCode = r.some(Boolean) ? 1 : 0; });
+  Promise.all(["A", "B", "C", "D"].map((g) => new Promise((ok) => { let o = ""; const c = spawn(process.execPath, [__filename, SHOTS || "", g]); c.stdout.on("data", (d) => (o += d)); c.stderr.on("data", (d) => (o += d)); c.on("close", (x) => { console.log(`── ${g}\n${o}`); ok(x); }); }))).then((r) => { process.exitCode = r.some(Boolean) ? 1 : 0; });
 } else {
 let group = "*";
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json" };
@@ -23,6 +23,7 @@ const server = http.createServer((q, r) => { let p = path.join(ROOT, decodeURICo
   const fits = async (n) => { const x = await p.evaluate(() => { const w = innerWidth, n = document.querySelector("#nav"); if (n.scrollWidth > n.clientWidth || [...n.children].some((e) => e.getBoundingClientRect().right > w + 1)) return "alt menü"; if (document.documentElement.scrollWidth <= w) return ""; return [...document.querySelectorAll("main *")].filter((e) => e.getBoundingClientRect().right > w + 1).slice(0, 4).map((e) => e.tagName + "." + e.className).join(" | ") || "taşma"; }); assert.equal(x, "", n + " yatay taşıyor: " + x); };
   const nav = async (h) => { await p.evaluate((x) => (location.hash = x), h); await p.waitForTimeout(400); };
 
+  if (GROUP === "D") await ctx.addInitScript(() => { window.calls = []; window.LifeCardsNative = Object.fromEntries(["save", "calendar", "reminders", "askNotifications", "bars"].map((k) => [k, (...a) => { window.calls.push([k, ...a]); return true; }])); });
   await step("ilk açılış", async () => { await p.goto(URL_); await p.waitForSelector(".welcome"); assert.equal(await p.locator(".dk").count(), 5); await shot("01-welcome"); await fits("karşılama"); });
   group = "A";
   await step("seyahat kartı oluştur, düzenle, görev işaretle", async () => {
@@ -92,6 +93,18 @@ const server = http.createServer((q, r) => { let p = path.join(ROOT, decodeURICo
   await step("İngilizce, koyu tema, 320/768/1280 px", async () => {
     await nav("#/settings"); await p.locator('[data-k="setLang-en"]').click(); await p.locator('[data-k="setMode-dark"]').click();
     for (const w of [320, 768, 1280]) { await p.setViewportSize({ width: w, height: w === 320 ? 640 : 900 }); for (const h of ["", "cards", "new", "discover", "discover/weekend", "store", "settings"]) { await nav("#/" + h); await fits(`${w} ${h}`); if (h === "" || (w === 1280 && ["discover", "store", "cards"].includes(h))) await shot(`20-en-dark-${w}-${h}`); } await nav("#/cards"); await p.locator(".lc a").first().click(); await p.waitForTimeout(500); await fits(w + " kart"); await shot(`21-card-${w}`); }
+  });
+  group = "D";
+  await step("Android: hatırlatma telefona kurulur, silinince kalkar", async () => {
+    const last = (k) => p.evaluate((x) => window.calls.filter((c) => c[0] === x).pop(), k);
+    assert.ok((await last("bars")).slice(1, 3).every(Number.isInteger)); await nav("#/new"); await p.locator('[data-k="n-kids"]').click(); await p.waitForSelector("#title"); await p.fill("#title", "Park"); await act("when").first().click(); await p.fill("#sheet [name=date]", "2099-01-05"); await p.fill("#sheet [name=endDate]", "2099-01-06"); await p.locator("#sheet [data-submit=whenSave] .btn").click(); await p.waitForTimeout(200); await act("when").first().click(); await p.fill("#sheet [name=v]", "2099-01-01T09:00"); await p.locator("#sheet [data-submit=rAdd] button").click(); await p.waitForTimeout(250);
+    const r = JSON.parse((await last("reminders"))[1]); assert.equal(r.length, 1); assert.equal(r[0].title, "Park"); assert.equal(r[0].at, "2099-01-01T09:00"); assert.match(r[0].url, /^#\/card\/[A-Za-z0-9]+$/); assert.ok(await last("askNotifications"));
+    await act("cIcs", "#sheet").click(); await p.waitForTimeout(100); const c = await last("calendar"); assert.equal(c[6], true); assert.equal(c[4], Date.UTC(2099, 0, 5)); assert.equal(c[5], Date.UTC(2099, 0, 7)); await act("rDel", "#sheet").click(); await p.waitForTimeout(250); assert.equal((await last("reminders"))[1], "[]");
+    assert.equal(await p.evaluate(() => window.lifecardsBack()), true); assert.equal(await p.locator("#sheet[open]").count(), 0); assert.equal(await p.evaluate(() => window.lifecardsBack()), false);
+  });
+  await step("Android: PDF ve yedek köprüden kaydedilir", async () => {
+    const saved = () => p.evaluate(() => window.calls.filter((c) => c[0] === "save").pop()); await act("menu").click(); await act("cPdf", "#sheet").click(); await act("premiumOn", "#sheet").click(); await p.waitForTimeout(200); await act("menu").click(); await act("cPdf", "#sheet").click(); await p.waitForFunction(() => window.calls.some((c) => c[0] === "save")); const f = await saved(); assert.equal(f[2], "application/pdf"); assert.equal(Buffer.from(f[3], "base64").subarray(0, 5).toString(), "%PDF-");
+    await nav("#/settings"); await act("bkOpen").click(); await p.locator("#sheet .btn").click(); await p.waitForTimeout(400); const b2 = await saved(); assert.equal(b2[2], "application/json"); assert.equal(JSON.parse(Buffer.from(b2[3], "base64").toString()).cards[0].title, "Park"); assert.equal(await p.evaluate(() => navigator.serviceWorker.getRegistrations().then((r) => r.length)), 0);
   });
   group = "*";
   await step("konsolda hata yok", async () => assert.deepEqual(errors, []));

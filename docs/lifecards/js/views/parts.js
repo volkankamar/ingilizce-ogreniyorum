@@ -7,7 +7,9 @@ import { CATEGORIES, PACKS } from "../templates.js";
 import { CONFIG } from "../config.js";
 import { normalizeCard, progress, activePlan, planLetter, task, uid } from "../model.js";
 import { stamp, toDate } from "../dates.js";
-import { sheet, photo, toast, go, on, render, closeSheet } from "../ui.js";
+import { sheet, photo, toast, go, on, render, closeSheet, download } from "../ui.js";
+import { native, nativeCalendar } from "../native.js";
+import { ics } from "../calendar.js";
 import { saveSettings } from "../store.js";
 
 export function catOf(id) {
@@ -81,4 +83,10 @@ export function eventCard(e) {
     note: [e.demo ? t("ev.demoNote") : "", e.desc].filter(Boolean).join("\n\n"), links: e.url ? [{ id: uid(), title: t("ev.official"), url: e.url }] : [],
     reminders: stamp(day) > now ? [{ id: uid(), at: stamp(day), fired: false }] : [], event: { id: e.id, demo: e.demo, url: e.url, lat: e.lat, lng: e.lng } });
   return normalizeCard(c);
+}
+
+/** Android uygulamasında takvimi açar, tarayıcıda .ics indirir. */
+export function toCalendar(e, name) {
+  if (native && nativeCalendar(e)) return;
+  download(name + ".ics", ics(e), "text/calendar");
 }

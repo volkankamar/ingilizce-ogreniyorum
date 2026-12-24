@@ -4,7 +4,8 @@ import { icon } from "./icons.js";
 import { t } from "./i18n.js";
 import { init, state, saveCard, saveSettings, onSaveError } from "./store.js";
 import { $, setRenderer, render, initSheet, closeSheet, sheetOpen, hydrate, toast, embedded } from "./ui.js";
-import { roll, dueReminders } from "./model.js";
+import { roll, dueReminders, upcomingReminders } from "./model.js";
+import { native, syncReminders, nativeBars } from "./native.js";
 import { ymd, stamp } from "./dates.js";
 import { home } from "./views/home.js";
 import { cards, newCard } from "./views/cards.js";
@@ -22,7 +23,12 @@ function theme() {
   const s = state.settings, r = document.documentElement, d = s.mode === "dark" || (s.mode === "auto" && dark.matches);
   r.dataset.mode = d ? "dark" : "light"; r.lang = s.lang; r.style.setProperty("--h", THEMES.find((x) => x[0] === s.theme)?.[1] ?? 290);
   document.querySelector("meta[name=theme-color]").content = getComputedStyle(document.body).backgroundColor;
+  nativeBars(d);
 }
+const sync = () => syncReminders(upcomingReminders(state.cards, stamp()).map(({ card: c, reminder: r }) => ({ id: r.id, at: r.at, title: c.title || t("untitled"), body: t("reminderBody"), url: "#/card/" + c.id })));
+// Telefonun geri tuşu: önce açık pencereyi kapatır
+window.lifecardsBack = () => { if (!sheetOpen()) return false; closeSheet(false); return true; };
+window.lifecardsSaved = (ok) => toast(t(ok ? "saved" : "err.save"));
 function draw() {
   theme();
   const [v, a] = route(), act = v === "card" ? "cards" : v;
@@ -30,7 +36,7 @@ function draw() {
   $("#nav").setAttribute("aria-label", t("nav"));
   $("#skip").textContent = t("skip");
   const m = $("main"); m.innerHTML = views[v](a).s; m.dataset.view = v || "home"; m.dataset.at = location.hash;
-  hydrate(m); if (v === "card") afterCard(m);
+  sync(); hydrate(m); if (v === "card") afterCard(m);
   for (const s of m.querySelectorAll(".seg,.chips:not(.wrap),.tabs")) { const on = s.querySelector("[aria-pressed=true],[aria-current]"); if (on && on.offsetLeft + on.offsetWidth > s.clientWidth) s.scrollLeft = on.offsetLeft - 40; }
   document.title = (v === "card" ? state.cards.find((c) => c.id === a)?.title || "LifeCards" : t(NAV.find((n) => n[0] === v)?.[2] || "nav.home")) + " · LifeCards";
 }
@@ -60,11 +66,13 @@ async function tick() {
       try { reg ? await reg.showNotification(title, o) : new Notification(title, o); } catch (e) { console.warn(e); }
     }
   }
+  sync();
   const busy = document.activeElement?.matches?.("input,textarea,select");
   if (ch && !busy && !sheetOpen()) render();
 }
 
 async function start() {
+  if (!CSS.supports("color", "oklch(0.5 0.1 20)")) { $("#boot").textContent = "Tarayıcı sürümü eski. Google Play'den \"Android System WebView\" ve Chrome'u güncelleyin. / Please update your browser."; return; }
   await init();
   if (!state.settings.lang) state.settings.lang = (navigator.language || "tr").startsWith("tr") ? "tr" : "en";
   onSaveError((e) => toast(t(e?.name === "QuotaExceededError" ? "err.quota" : "err.save")));
@@ -73,10 +81,10 @@ async function start() {
   $("#boot")?.remove();
   addEventListener("hashchange", navigate);
   addEventListener("pagehide", flush); dark.addEventListener("change", theme);
-  document.addEventListener("visibilitychange", () => (document.hidden ? flush() : tick()));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { flush(); sync(); } else tick(); });
   const net = () => { $("#offline").hidden = navigator.onLine; $("#offline").textContent = t("offlineBar"); }; addEventListener("online", net); addEventListener("offline", net); net();
   tick(); setInterval(tick, 20000);
-  if ("serviceWorker" in navigator && !embedded && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch((e) => console.warn(e));
+  if ("serviceWorker" in navigator && !embedded && !native && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch((e) => console.warn(e));
   if (!state.settings.onboarded) saveSettings({ onboarded: true });
 }
 start().catch((e) => { console.error(e); const b = $("#boot"); if (b) b.textContent = "LifeCards açılamadı. Sayfayı yenileyin. / Could not start, please reload."; });

@@ -6,13 +6,14 @@ import { on, render, sheet, closeSheet, confirmSheet, toast, download, embedded,
 import { CONFIG } from "../config.js";
 import { ymd } from "../dates.js";
 import { seg, isPremium, needPremium } from "./parts.js";
+import { native } from "../native.js";
 import { forget } from "../geo.js";
 
 export const THEMES = [["lavender", 290], ["mint", 170], ["sky", 235], ["peach", 45], ["rose", 0], ["sand", 85]];
 let install = null;
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); install = e; if (location.hash.startsWith("#/settings")) render(); });
 addEventListener("appinstalled", () => { install = null; });
-const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+const standalone = () => native || matchMedia("(display-mode: standalone)").matches || navigator.standalone;
 const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
 export function settings() {
