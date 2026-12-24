@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "LifeCards",
+  "short_name": "LifeCards",
+  "description": "Hayatını kolaylaştır, kart kart planla. Card by card, life made easier.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f4fc",
+  "theme_color": "#f7f4fc",
+  "categories": ["lifestyle", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Yeni kart", "url": "./#/new" },
+    { "name": "Etkinlik keşfet", "url": "./#/discover" }
+  ]
+}

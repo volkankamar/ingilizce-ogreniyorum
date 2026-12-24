@@ -1,0 +1,12 @@
+name = "lifecards-events"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+# Uygulamanızın yayınlandığı adres(ler), virgülle ayrılmış, sonunda / olmadan
+ALLOWED_ORIGINS = "https://volkankamar.github.io,http://localhost:8080"
+# İzin aldığınız ek JSON kaynakları (isteğe bağlı)
+FEEDS = ""
+
+# API anahtarını BURAYA YAZMAYIN. Şu komutla gizli olarak ekleyin:
+#   npx wrangler secret put TICKETMASTER_KEY

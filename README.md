@@ -9,7 +9,9 @@ mikrofonla karşılıklı konuşma.
 | Klasör | İçerik |
 |---|---|
 | `docs/` | Uygulamanın kendisi (HTML/JS). iPad sürümü olarak GitHub Pages ile buradan yayınlanır. |
-| `android/` | Aynı uygulamayı APK olarak paketleyen Android projesi. `app/src/main/assets/` içine `docs/` dosyaları kopyalanır. |
+| `docs/lifecards/` | **LifeCards**: ayrı bir uygulama (yaşam planlama kartları). Kılavuzu: [lifecards/README.md](lifecards/README.md) |
+| `lifecards/` | LifeCards kılavuzu, etkinlik sunucusu ve testleri. |
+| `android/` | Aynı uygulamayı APK olarak paketleyen Android projesi. `app/src/main/assets/` içine `docs/` dosyaları kopyalanır (`docs/lifecards/` hariç). |
 
 ## iPad'e kurulum
 

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>LifeCards</title>
+<meta name="claude:search" content="LifeCards is a life planner made of reusable cards in Turkish and English. Pick a topic such as travel, family or weekend, tick off tasks through three stages, switch between plan A, B and C, and keep the memory. Pastel card deck look with nearby event search, a weekend planner and a demo card store.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Hayatını kolaylaştır, kart kart planla. Card by card, life made easier.">
+<meta name="theme-color" content="#f7f4fc">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https: http://localhost:*; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<button id="skip" class="skip">Skip</button>
+<div id="offline" role="status" hidden></div>
+<nav id="nav"></nav>
+<main id="main" tabindex="-1"><p id="boot">LifeCards…</p></main>
+<dialog id="sheet" aria-labelledby="sheet-t"></dialog>
+<div id="toasts" popover="manual" role="status" aria-live="polite"></div>
+<noscript>LifeCards için JavaScript gerekir. / LifeCards needs JavaScript.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
