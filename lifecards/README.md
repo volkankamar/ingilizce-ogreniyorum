@@ -121,7 +121,7 @@ gerekmez. Yalnızca API'si, açık verisi veya yazılı izni olan kaynakları ku
 | Özellik | Durum |
 |---|---|
 | Canlı etkinlikler | Bölüm 5'teki sunucu kurulana kadar yalnızca demo ve resmi arama bağlantıları görünür |
-| Kaynakların sınanması | <!--LIVE--> |
+| Kaynakların sınanması | İzmir: 24.12.2026'da canlı denendi, çalışıyor (o gün yalnızca 1 etkinlik vardı; kaynak koordinat vermediği için mesafe "bilinmiyor" görünür). Ticketmaster: anahtar olmadığı için canlı denenmedi, Türkiye kapsamı ayrıca kontrol edilmeli. OpenStreetMap: geliştirme ortamından sunucuya bağlanılamadı, yalnızca örnek yanıtla denendi |
 | Yakındaki mekânlar | Ortak OpenStreetMap sunucusunu kullanır. Küçük ölçek içindir; satışta ücretli/kendi sunucunuzu `overpassUrl` alanına yazın |
 | Ödeme | Yok. Mağaza ve Premium demodur, kilitler cihazda tutulur. Gerçek satış için ödeme sağlayıcısı ve sunucuda doğrulama gerekir |
 | Uygulama kapalıyken bildirim | Yok. Bunun yerine Takvime ekle kullanılır; takvim uyarısı uygulama kapalıyken de gelir |
