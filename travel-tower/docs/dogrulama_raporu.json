@@ -1,0 +1,97 @@
+[
+ {
+  "kontrol": "Sabit parçalar arası çakışma",
+  "sonuc": "GECTI",
+  "detay": "17 parça, tüm ikililer; ihlal: yok"
+ },
+ {
+  "kontrol": "Çerçeve/fotoğraf/tambur uyumu",
+  "sonuc": "GECTI",
+  "detay": "3 çerçeve + 3 fotoğraf + disk; ihlal: yok"
+ },
+ {
+  "kontrol": "Kapak gövdesi/panel/şerit uyumu",
+  "sonuc": "GECTI",
+  "detay": "en büyük kesişim 0.00 mm3"
+ },
+ {
+  "kontrol": "Katların 360° dönüşü (kapak+çekmece kapalı)",
+  "sonuc": "GECTI",
+  "detay": "2 kat, 5° adım (120° simetri = 72 konum); en büyük kesişim 0.000 mm3"
+ },
+ {
+  "kontrol": "Katlar arası bağımsız dönüş",
+  "sonuc": "GECTI",
+  "detay": "en küçük boşluk 0.80 mm"
+ },
+ {
+  "kontrol": "Kat - arka duvar boşluğu",
+  "sonuc": "GECTI",
+  "detay": "1.09 mm"
+ },
+ {
+  "kontrol": "En kötü yalpada temas",
+  "sonuc": "GECTI",
+  "detay": "yatak boşluğunun izin verdiği en fazla eğim 1.02° (kenarda ±0.62 mm < 0.8 mm kat boşluğu)"
+ },
+ {
+  "kontrol": "Kapağın 360° dönüşü",
+  "sonuc": "GECTI",
+  "detay": "10° adım; en büyük kesişim 0.000 mm3"
+ },
+ {
+  "kontrol": "Mandal: kapalı ve açık konumda gerilimsiz",
+  "sonuc": "GECTI",
+  "detay": "yay-kapak girişimi kapalı 0.00, açık 0.00 mm3"
+ },
+ {
+  "kontrol": "Mandal: arada kavrama var",
+  "sonuc": "GECTI",
+  "detay": "5° dönüşte girişim 5.83 mm3 (yay 0.6 mm esnemeli)"
+ },
+ {
+  "kontrol": "Mandal: açık konumda uç tutuşu",
+  "sonuc": "GECTI",
+  "detay": "180±6° girişim 2.91 mm3"
+ },
+ {
+  "kontrol": "Çekmece hareketi (kapak açık)",
+  "sonuc": "GECTI",
+  "detay": "0-35.2 mm; en büyük kesişim 0.000 mm3"
+ },
+ {
+  "kontrol": "Çekmece durdurucusu",
+  "sonuc": "GECTI",
+  "detay": "+1 mm aşımda gövdeye girişim 7.2 mm3 (sert dayama)"
+ },
+ {
+  "kontrol": "Kapalı kapak çekmeceyi kilitler",
+  "sonuc": "GECTI",
+  "detay": "2 mm harekette girişim 1612 mm3"
+ },
+ {
+  "kontrol": "Çekmece alttan takılıp sökülebilir (taban çıkarılınca)",
+  "sonuc": "GECTI",
+  "detay": "en büyük kesişim 0.000 mm3"
+ },
+ {
+  "kontrol": "Çerçeve 1,45 mm kaldırılınca çıkar",
+  "sonuc": "GECTI",
+  "detay": "girişim 0.00 mm3"
+ },
+ {
+  "kontrol": "Çerçeve monte üründe kilitli",
+  "sonuc": "GECTI",
+  "detay": "0,8 mm kalkıkken 1 mm çekmede girişim 10.26 mm3"
+ },
+ {
+  "kontrol": "Fotoğraf sökmeden yandan takılır",
+  "sonuc": "GECTI",
+  "detay": "sürme yolu boyunca girişim en çok 0.81 mm3 (tırnakta 0,3 mm kart esner)"
+ },
+ {
+  "kontrol": "Dış ölçüler",
+  "sonuc": "GECTI",
+  "detay": "çap 85.00 mm, yükseklik 119.99 mm"
+ }
+]

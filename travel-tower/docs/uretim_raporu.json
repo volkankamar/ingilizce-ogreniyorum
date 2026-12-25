@@ -1,0 +1,342 @@
+{
+ "ulke": "bosnia",
+ "parcalar": [
+  {
+   "parca": "01_mekanik/base",
+   "adet": 1,
+   "renk": "Lacivert",
+   "malzeme": "PLA+",
+   "gram": 19.64,
+   "dk": 73.1,
+   "cikinti_mm2": 94.9,
+   "uyari": []
+  },
+  {
+   "parca": "01_mekanik/drawer_housing",
+   "adet": 1,
+   "renk": "Fildişi",
+   "malzeme": "PLA+",
+   "gram": 32.43,
+   "dk": 125.3,
+   "cikinti_mm2": 150.7,
+   "uyari": []
+  },
+  {
+   "parca": "01_mekanik/drawer",
+   "adet": 1,
+   "renk": "Fildişi",
+   "malzeme": "PLA+",
+   "gram": 18.84,
+   "dk": 66.6,
+   "cikinti_mm2": 0.0,
+   "uyari": []
+  },
+  {
+   "parca": "02_dekor_ortak/rear_wall",
+   "adet": 1,
+   "renk": "Fildişi",
+   "malzeme": "PLA+",
+   "gram": 26.76,
+   "dk": 82.1,
+   "cikinti_mm2": 62.8,
+   "uyari": []
+  },
+  {
+   "parca": "02_dekor_ortak/cover_shell",
+   "adet": 1,
+   "renk": "Fildişi",
+   "malzeme": "PLA+",
+   "gram": 32.78,
+   "dk": 124.3,
+   "cikinti_mm2": 122.2,
+   "uyari": []
+  },
+  {
+   "parca": "01_mekanik/rotor",
+   "adet": 2,
+   "renk": "Fildişi",
+   "malzeme": "PLA+",
+   "gram": 32.19,
+   "dk": 111.2,
+   "cikinti_mm2": 0.0,
+   "uyari": []
+  },
+  {
+   "parca": "01_mekanik/photo_frame",
+   "adet": 6,
+   "renk": "Fildişi",
+   "malzeme": "PLA+",
+   "gram": 2.2,
+   "dk": 9.2,
+   "cikinti_mm2": 13.9,
+   "uyari": []
+  },
+  {
+   "parca": "01_mekanik/top_cap",
+   "adet": 1,
+   "renk": "Fildişi",
+   "malzeme": "PLA+",
+   "gram": 21.36,
+   "dk": 79.2,
+   "cikinti_mm2": 144.0,
+   "uyari": []
+  },
+  {
+   "parca": "03_ulke_panelleri/bosnia/bosnia_panel_curved",
+   "adet": 1,
+   "renk": "Lacivert",
+   "malzeme": "PLA+",
+   "gram": 12.51,
+   "dk": 82.0,
+   "cikinti_mm2": 452.8,
+   "uyari": [
+    "print warning: Detected print stability issues:"
+   ]
+  },
+  {
+   "parca": "02_dekor_ortak/medallion",
+   "adet": 1,
+   "renk": "Lacivert",
+   "malzeme": "PLA+",
+   "gram": 4.75,
+   "dk": 17.0,
+   "cikinti_mm2": 155.6,
+   "uyari": [
+    "print warning: Detected print stability issues:",
+    "Long bridging extrusions"
+   ]
+  },
+  {
+   "parca": "01_mekanik/trim_ring",
+   "adet": 2,
+   "renk": "Altın",
+   "malzeme": "PLA+ silk",
+   "gram": 1.45,
+   "dk": 5.7,
+   "cikinti_mm2": 0.0,
+   "uyari": []
+  },
+  {
+   "parca": "01_mekanik/platform_ring",
+   "adet": 2,
+   "renk": "Altın",
+   "malzeme": "PLA+ silk",
+   "gram": 1.2,
+   "dk": 4.0,
+   "cikinti_mm2": 0.0,
+   "uyari": []
+  },
+  {
+   "parca": "01_mekanik/drawer_handle",
+   "adet": 1,
+   "renk": "Altın",
+   "malzeme": "PLA+ silk",
+   "gram": 0.68,
+   "dk": 3.0,
+   "cikinti_mm2": 0.0,
+   "uyari": [
+    "print warning: Detected print stability issues:"
+   ]
+  },
+  {
+   "parca": "02_dekor_ortak/medallion_ring",
+   "adet": 1,
+   "renk": "Altın",
+   "malzeme": "PLA+ silk",
+   "gram": 0.67,
+   "dk": 2.6,
+   "cikinti_mm2": 0.0,
+   "uyari": []
+  },
+  {
+   "parca": "02_dekor_ortak/compass_emblem",
+   "adet": 1,
+   "renk": "Altın",
+   "malzeme": "PLA+ silk",
+   "gram": 0.84,
+   "dk": 4.2,
+   "cikinti_mm2": 0.0,
+   "uyari": []
+  },
+  {
+   "parca": "02_dekor_ortak/trim_swirl",
+   "adet": 1,
+   "renk": "Altın",
+   "malzeme": "PETG",
+   "gram": 1.22,
+   "dk": 4.3,
+   "cikinti_mm2": 0.0,
+   "uyari": []
+  },
+  {
+   "parca": "02_dekor_ortak/name_plate",
+   "adet": 1,
+   "renk": "Altın",
+   "malzeme": "PETG",
+   "gram": 1.31,
+   "dk": 7.7,
+   "cikinti_mm2": 0.0,
+   "uyari": []
+  },
+  {
+   "parca": "01_mekanik/center_shaft",
+   "adet": 1,
+   "renk": "Gri",
+   "malzeme": "PETG",
+   "gram": 5.78,
+   "dk": 22.6,
+   "cikinti_mm2": 84.2,
+   "uyari": [
+    "print warning: Detected print stability issues:"
+   ]
+  },
+  {
+   "parca": "01_mekanik/bearing_bushing",
+   "adet": 2,
+   "renk": "Gri",
+   "malzeme": "PETG",
+   "gram": 7.63,
+   "dk": 45.4,
+   "cikinti_mm2": 0.0,
+   "uyari": []
+  },
+  {
+   "parca": "01_mekanik/latch_spring",
+   "adet": 2,
+   "renk": "Gri",
+   "malzeme": "PETG",
+   "gram": 0.29,
+   "dk": 2.1,
+   "cikinti_mm2": 0.0,
+   "uyari": [
+    "print warning: Detected print stability issues:"
+   ]
+  }
+ ],
+ "alternatifler": [
+  {
+   "parca": "03_ulke_panelleri/bosnia/bosnia_panel_flat",
+   "adet": 1,
+   "renk": "-",
+   "malzeme": "PETG",
+   "gram": 13.6,
+   "dk": 54.2,
+   "cikinti_mm2": 0.0,
+   "uyari": []
+  },
+  {
+   "parca": "05_V1_mekanik_prototip/V1_cover_shell",
+   "adet": 1,
+   "renk": "-",
+   "malzeme": "PLA+",
+   "gram": 44.13,
+   "dk": 117.8,
+   "cikinti_mm2": 29.0,
+   "uyari": []
+  },
+  {
+   "parca": "05_V1_mekanik_prototip/V1_rear_wall",
+   "adet": 1,
+   "renk": "-",
+   "malzeme": "PLA+",
+   "gram": 28.14,
+   "dk": 84.0,
+   "cikinti_mm2": 0.0,
+   "uyari": []
+  },
+  {
+   "parca": "04_test_ve_sablon/tolerance_gauge",
+   "adet": 1,
+   "renk": "-",
+   "malzeme": "PETG",
+   "gram": 21.41,
+   "dk": 97.0,
+   "cikinti_mm2": 0.0,
+   "uyari": []
+  },
+  {
+   "parca": "04_test_ve_sablon/tolerance_pin",
+   "adet": 1,
+   "renk": "-",
+   "malzeme": "PETG",
+   "gram": 2.35,
+   "dk": 11.5,
+   "cikinti_mm2": 0.0,
+   "uyari": [
+    "print warning: Detected print stability issues:"
+   ]
+  }
+ ],
+ "renk": {
+  "Lacivert / PLA+": [
+   36.9,
+   172.1
+  ],
+  "Fildişi / PLA+": [
+   209.75,
+   755.1000000000001
+  ],
+  "Altın / PLA+ silk": [
+   7.489999999999999,
+   29.2
+  ],
+  "Altın / PETG": [
+   2.5300000000000002,
+   12.0
+  ],
+  "Gri / PETG": [
+   21.619999999999997,
+   117.60000000000001
+  ]
+ },
+ "toplam_g": 278.29,
+ "toplam_saat": 18.1,
+ "maliyet_TL": {
+  "filament": 210.38724000000005,
+  "elektrik": 8.688,
+  "donanim": 20,
+  "toplam": 239.07524000000004
+ },
+ "denge": {
+  "kapali": {
+   "agirlik_g": 278,
+   "ag_merkezi": [
+    0.1,
+    -1.6,
+    57.0
+   ],
+   "devrilme_acisi_one": 35.1,
+   "cekmece_ucuna_devirme_yuku_g": null
+  },
+  "kapak_acik": {
+   "agirlik_g": 278,
+   "ag_merkezi": [
+    -0.1,
+    6.8,
+    57.0
+   ],
+   "devrilme_acisi_one": 40.4,
+   "cekmece_ucuna_devirme_yuku_g": null
+  },
+  "cekmece_acik_bos": {
+   "agirlik_g": 278,
+   "ag_merkezi": [
+    -0.1,
+    4.3,
+    57.0
+   ],
+   "devrilme_acisi_one": 38.9,
+   "cekmece_ucuna_devirme_yuku_g": 400
+  },
+  "cekmece_acik_100g": {
+   "agirlik_g": 378,
+   "ag_merkezi": [
+    -0.1,
+    -8.3,
+    45.6
+   ],
+   "devrilme_acisi_one": 36.2,
+   "cekmece_ucuna_devirme_yuku_g": 395
+  }
+ }
+}

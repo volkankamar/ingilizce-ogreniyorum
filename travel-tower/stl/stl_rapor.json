@@ -1,0 +1,990 @@
+[
+ {
+  "file": "01_mekanik/base.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 29863.2,
+  "bodies": 1,
+  "size": [
+   85.0,
+   85.0,
+   6.0
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "01_mekanik/latch_spring.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 225.7,
+  "bodies": 1,
+  "size": [
+   9.33,
+   21.41,
+   4.0
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "01_mekanik/drawer_housing.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 50694.8,
+  "bodies": 1,
+  "size": [
+   77.0,
+   77.0,
+   27.0
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "01_mekanik/drawer.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 16856.0,
+  "bodies": 1,
+  "size": [
+   59.0,
+   60.2,
+   22.3
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "01_mekanik/drawer_handle.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 532.6,
+  "bodies": 1,
+  "size": [
+   31.0,
+   6.9,
+   5.5
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "01_mekanik/center_shaft.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 5242.6,
+  "bodies": 1,
+  "size": [
+   10.39,
+   78.8,
+   9.0
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "01_mekanik/bearing_bushing.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 5718.6,
+  "bodies": 1,
+  "size": [
+   33.0,
+   33.0,
+   37.2
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "01_mekanik/rotor.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 27256.3,
+  "bodies": 1,
+  "size": [
+   66.0,
+   66.0,
+   36.4
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "01_mekanik/platform_ring.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 975.1,
+  "bodies": 1,
+  "size": [
+   70.0,
+   70.0,
+   2.4
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "01_mekanik/photo_frame.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 1751.7,
+  "bodies": 1,
+  "size": [
+   50.0,
+   35.4,
+   7.3
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "01_mekanik/top_cap.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 35784.7,
+  "bodies": 1,
+  "size": [
+   85.0,
+   85.0,
+   8.4
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "01_mekanik/trim_ring.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 1179.9,
+  "bodies": 1,
+  "size": [
+   85.0,
+   85.0,
+   3.0
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "02_dekor_ortak/cover_shell.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 26676.0,
+  "bodies": 1,
+  "size": [
+   83.0,
+   43.67,
+   108.4
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "02_dekor_ortak/rear_wall.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 21766.7,
+  "bodies": 1,
+  "size": [
+   76.99,
+   40.51,
+   81.0
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "02_dekor_ortak/trim_swirl.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 956.2,
+  "bodies": 1,
+  "size": [
+   107.24,
+   96.06,
+   1.6
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "02_dekor_ortak/medallion.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 3729.8,
+  "bodies": 1,
+  "size": [
+   58.0,
+   58.0,
+   4.0
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "02_dekor_ortak/medallion_ring.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 570.9,
+  "bodies": 1,
+  "size": [
+   61.4,
+   61.4,
+   1.9
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "02_dekor_ortak/compass_emblem.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 659.9,
+  "bodies": 1,
+  "size": [
+   47.0,
+   47.0,
+   2.59
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "02_dekor_ortak/name_plate.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 961.3,
+  "bodies": 1,
+  "size": [
+   61.4,
+   17.6,
+   0.95
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "04_test_ve_sablon/tolerance_gauge.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 27577.8,
+  "bodies": 1,
+  "size": [
+   129.0,
+   38.0,
+   7.98
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "04_test_ve_sablon/tolerance_pin.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 3062.3,
+  "bodies": 2,
+  "size": [
+   31.6,
+   20.0,
+   12.0
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "04_test_ve_sablon/photo_template.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 2663.1,
+  "bodies": 1,
+  "size": [
+   45.0,
+   30.0,
+   2.0
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "05_V1_mekanik_prototip/V1_cover_shell.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 35824.7,
+  "bodies": 1,
+  "size": [
+   83.0,
+   43.67,
+   108.4
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "05_V1_mekanik_prototip/V1_rear_wall.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 22897.2,
+  "bodies": 1,
+  "size": [
+   76.99,
+   40.51,
+   81.0
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "06_rulmanli_alternatif/BB_rotor.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 34507.9,
+  "bodies": 1,
+  "size": [
+   66.0,
+   66.0,
+   36.4
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "06_rulmanli_alternatif/BB_bearing_bushing.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 6262.4,
+  "bodies": 1,
+  "size": [
+   33.0,
+   33.0,
+   37.2
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "03_ulke_panelleri/bosnia/bosnia_panel_curved.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 10274.3,
+  "bodies": 1,
+  "size": [
+   79.01,
+   33.64,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/bosnia/bosnia_panel_curved_body.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 7728.6,
+  "bodies": 1,
+  "size": [
+   78.47,
+   32.63,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/bosnia/bosnia_panel_curved_relief.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 2220.4,
+  "bodies": 29,
+  "size": [
+   77.08,
+   32.24,
+   63.14
+  ],
+  "zmin": 2.065
+ },
+ {
+  "file": "03_ulke_panelleri/bosnia/bosnia_panel_curved_text.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 325.3,
+  "bodies": 22,
+  "size": [
+   43.04,
+   12.4,
+   24.21
+  ],
+  "zmin": 62.469
+ },
+ {
+  "file": "03_ulke_panelleri/bosnia/bosnia_panel_flat.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 10204.0,
+  "bodies": 1,
+  "size": [
+   102.85,
+   92.4,
+   1.95
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "03_ulke_panelleri/turkiye/turkiye_panel_curved.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 9860.7,
+  "bodies": 1,
+  "size": [
+   79.01,
+   33.64,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/turkiye/turkiye_panel_curved_body.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 7791.7,
+  "bodies": 1,
+  "size": [
+   78.47,
+   32.63,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/turkiye/turkiye_panel_curved_relief.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 1835.6,
+  "bodies": 18,
+  "size": [
+   77.2,
+   32.23,
+   63.47
+  ],
+  "zmin": 2.966
+ },
+ {
+  "file": "03_ulke_panelleri/turkiye/turkiye_panel_curved_text.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 233.5,
+  "bodies": 21,
+  "size": [
+   49.3,
+   14.98,
+   15.2
+  ],
+  "zmin": 67.769
+ },
+ {
+  "file": "03_ulke_panelleri/turkiye/turkiye_panel_flat.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 9805.2,
+  "bodies": 1,
+  "size": [
+   102.85,
+   92.4,
+   1.95
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "03_ulke_panelleri/italy/italy_panel_curved.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 10494.8,
+  "bodies": 1,
+  "size": [
+   79.01,
+   33.64,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/italy/italy_panel_curved_body.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 7721.7,
+  "bodies": 1,
+  "size": [
+   78.47,
+   32.63,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/italy/italy_panel_curved_relief.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 2566.7,
+  "bodies": 23,
+  "size": [
+   77.93,
+   32.24,
+   63.81
+  ],
+  "zmin": 2.065
+ },
+ {
+  "file": "03_ulke_panelleri/italy/italy_panel_curved_text.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 206.4,
+  "bodies": 18,
+  "size": [
+   42.8,
+   12.17,
+   15.82
+  ],
+  "zmin": 67.469
+ },
+ {
+  "file": "03_ulke_panelleri/italy/italy_panel_flat.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 10416.6,
+  "bodies": 1,
+  "size": [
+   102.85,
+   92.4,
+   1.95
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "03_ulke_panelleri/france/france_panel_curved.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 9716.5,
+  "bodies": 1,
+  "size": [
+   79.01,
+   33.64,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/france/france_panel_curved_body.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 7807.0,
+  "bodies": 1,
+  "size": [
+   78.47,
+   32.63,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/france/france_panel_curved_relief.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 1717.3,
+  "bodies": 14,
+  "size": [
+   77.76,
+   32.24,
+   66.07
+  ],
+  "zmin": 2.966
+ },
+ {
+  "file": "03_ulke_panelleri/france/france_panel_curved_text.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 192.1,
+  "bodies": 17,
+  "size": [
+   42.8,
+   12.17,
+   13.71
+  ],
+  "zmin": 70.969
+ },
+ {
+  "file": "03_ulke_panelleri/france/france_panel_flat.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 9660.0,
+  "bodies": 1,
+  "size": [
+   102.85,
+   92.4,
+   1.95
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "03_ulke_panelleri/greece/greece_panel_curved.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 10162.6,
+  "bodies": 1,
+  "size": [
+   79.01,
+   33.64,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/greece/greece_panel_curved_body.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 7761.1,
+  "bodies": 1,
+  "size": [
+   78.47,
+   32.63,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/greece/greece_panel_curved_relief.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 2213.0,
+  "bodies": 17,
+  "size": [
+   77.01,
+   32.24,
+   62.07
+  ],
+  "zmin": 2.966
+ },
+ {
+  "file": "03_ulke_panelleri/greece/greece_panel_curved_text.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 188.5,
+  "bodies": 22,
+  "size": [
+   52.19,
+   16.58,
+   12.98
+  ],
+  "zmin": 68.769
+ },
+ {
+  "file": "03_ulke_panelleri/greece/greece_panel_flat.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 10093.8,
+  "bodies": 1,
+  "size": [
+   102.85,
+   92.4,
+   1.95
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "03_ulke_panelleri/croatia/croatia_panel_curved.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 10458.3,
+  "bodies": 1,
+  "size": [
+   78.81,
+   33.64,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/croatia/croatia_panel_curved_body.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 7715.0,
+  "bodies": 1,
+  "size": [
+   78.47,
+   32.63,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/croatia/croatia_panel_curved_relief.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 2553.6,
+  "bodies": 24,
+  "size": [
+   76.79,
+   32.24,
+   54.43
+  ],
+  "zmin": 3.001
+ },
+ {
+  "file": "03_ulke_panelleri/croatia/croatia_panel_curved_text.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 189.7,
+  "bodies": 23,
+  "size": [
+   50.96,
+   15.98,
+   12.66
+  ],
+  "zmin": 68.919
+ },
+ {
+  "file": "03_ulke_panelleri/croatia/croatia_panel_flat.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 10378.2,
+  "bodies": 1,
+  "size": [
+   102.85,
+   92.4,
+   1.95
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "03_ulke_panelleri/montenegro/montenegro_panel_curved.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 10144.1,
+  "bodies": 1,
+  "size": [
+   78.81,
+   33.64,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/montenegro/montenegro_panel_curved_body.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 7712.0,
+  "bodies": 1,
+  "size": [
+   78.47,
+   32.63,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/montenegro/montenegro_panel_curved_relief.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 2216.7,
+  "bodies": 18,
+  "size": [
+   78.21,
+   32.24,
+   64.06
+  ],
+  "zmin": 1.966
+ },
+ {
+  "file": "03_ulke_panelleri/montenegro/montenegro_panel_curved_text.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 215.4,
+  "bodies": 19,
+  "size": [
+   49.33,
+   15.12,
+   14.37
+  ],
+  "zmin": 70.169
+ },
+ {
+  "file": "03_ulke_panelleri/montenegro/montenegro_panel_flat.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 10077.1,
+  "bodies": 1,
+  "size": [
+   102.85,
+   92.4,
+   1.95
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "03_ulke_panelleri/japan/japan_panel_curved.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 10149.5,
+  "bodies": 1,
+  "size": [
+   79.01,
+   33.64,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/japan/japan_panel_curved_body.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 7724.5,
+  "bodies": 1,
+  "size": [
+   78.47,
+   32.63,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/japan/japan_panel_curved_relief.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 2232.2,
+  "bodies": 13,
+  "size": [
+   78.97,
+   32.24,
+   67.37
+  ],
+  "zmin": 2.065
+ },
+ {
+  "file": "03_ulke_panelleri/japan/japan_panel_curved_text.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 192.8,
+  "bodies": 18,
+  "size": [
+   45.13,
+   13.46,
+   13.32
+  ],
+  "zmin": 71.169
+ },
+ {
+  "file": "03_ulke_panelleri/japan/japan_panel_flat.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 10076.0,
+  "bodies": 1,
+  "size": [
+   102.85,
+   92.4,
+   1.95
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "03_ulke_panelleri/spain/spain_panel_curved.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 10267.5,
+  "bodies": 1,
+  "size": [
+   79.01,
+   33.64,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/spain/spain_panel_curved_body.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 7737.4,
+  "bodies": 1,
+  "size": [
+   78.47,
+   32.63,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/spain/spain_panel_curved_relief.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 2348.8,
+  "bodies": 39,
+  "size": [
+   78.08,
+   32.24,
+   68.77
+  ],
+  "zmin": 2.065
+ },
+ {
+  "file": "03_ulke_panelleri/spain/spain_panel_curved_text.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 181.2,
+  "bodies": 19,
+  "size": [
+   42.8,
+   12.17,
+   14.09
+  ],
+  "zmin": 70.769
+ },
+ {
+  "file": "03_ulke_panelleri/spain/spain_panel_flat.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 10189.1,
+  "bodies": 1,
+  "size": [
+   102.85,
+   92.4,
+   1.95
+  ],
+  "zmin": 0.0
+ },
+ {
+  "file": "03_ulke_panelleri/germany/germany_panel_curved.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 10158.9,
+  "bodies": 1,
+  "size": [
+   79.01,
+   33.64,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/germany/germany_panel_curved_body.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 7759.2,
+  "bodies": 1,
+  "size": [
+   78.47,
+   32.63,
+   92.4
+  ],
+  "zmin": -0.0
+ },
+ {
+  "file": "03_ulke_panelleri/germany/germany_panel_curved_relief.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 2212.4,
+  "bodies": 13,
+  "size": [
+   77.58,
+   32.24,
+   61.47
+  ],
+  "zmin": 2.065
+ },
+ {
+  "file": "03_ulke_panelleri/germany/germany_panel_curved_text.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 187.4,
+  "bodies": 18,
+  "size": [
+   46.86,
+   14.06,
+   12.87
+  ],
+  "zmin": 69.368
+ },
+ {
+  "file": "03_ulke_panelleri/germany/germany_panel_flat.stl",
+  "watertight": true,
+  "manifold": true,
+  "volume_mm3": 10088.5,
+  "bodies": 1,
+  "size": [
+   102.85,
+   92.4,
+   1.95
+  ],
+  "zmin": 0.0
+ }
+]
