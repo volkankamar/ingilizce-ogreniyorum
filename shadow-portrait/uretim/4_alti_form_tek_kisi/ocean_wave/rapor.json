@@ -1,26 +1,27 @@
 {
  "olcutler": {
-  "ssim_ham": 0.3147,
-  "ssim": 0.9005,
-  "benzerlik": 0.9867,
-  "rms_hata": 0.056,
-  "kontrol_ssim_duz": 0.4398,
-  "kontrol_ssim_ayna": 0.3764,
-  "siluet_iou": 0.8888,
-  "kontrast_orani": 7.2204,
+  "ssim_ham": 0.3013,
+  "ssim": 0.8714,
+  "benzerlik": 0.9906,
+  "rms_hata": 0.0596,
+  "kontrol_ssim_duz": 0.4083,
+  "kontrol_ssim_ayna": 0.3486,
+  "siluet_iou": 0.8529,
+  "kontrast_orani": 7.275,
   "yuz_sayisi": 1,
-  "yuz_detay": 0.9349,
-  "yuz_detay_en_dusuk": 0.9349,
+  "yuz_detay": 0.9183,
+  "yuz_detay_en_dusuk": 0.9183,
   "yuz_algilanan": 1,
+  "yuz_hedefte_algilanan": 1,
   "hucre_yuz": 28.3333
  },
  "geometri": {
   "parcalar": {
    "panel_1": {
-    "ucgen": 106942,
+    "ucgen": 109756,
     "kapali": true,
     "govde_sayisi": 1,
-    "hacim_cm3": 62.84,
+    "hacim_cm3": 61.29,
     "olcu_mm": [
      157.2,
      19.5,
@@ -159,15 +160,15 @@
  "hassasiyet": null,
  "baski": null,
  "soyutluk": {
-  "LED konumu": 0.882,
-  "Karşıdan 1,5 m": 0.673,
-  "20° yandan": 0.324,
-  "40° yandan": -0.033
+  "LED konumu": 0.925,
+  "Karşıdan 1,5 m": 0.771,
+  "20° yandan": 0.381,
+  "40° yandan": 0.017
  },
  "uygunluk": [
   [
    "UYARI",
-   "Işık kapalıyken de portre tam karşıdan seçilebilir (benzerlik 0.67). Daha soyut görünüm için Spiral formunu kullanın."
+   "Işık kapalıyken de portre tam karşıdan seçilebilir (benzerlik 0.77). Daha soyut görünüm için Spiral formunu kullanın."
   ],
   [
    "BİLGİ",

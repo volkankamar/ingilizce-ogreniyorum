@@ -69,12 +69,16 @@ def compare(target, E, p, px, window, faces=(), grid=None):
                 sc.append(_corr(ta[y0:y1, x0:x1][q], ra[y0:y1, x0:x1][q]))
         out["yuz_detay"] = float(np.mean(sc)) if sc else 0.0
         out["yuz_detay_en_dusuk"] = float(np.min(sc)) if sc else 0.0
-        found = detect_faces(cv2.resize(soft, None, fx=1.5, fy=1.5), 3)
-        ok = 0
-        for u, w, fw, fh in faces:
-            x, y = grid.to_px((u, w)) * 1.5
-            ok += any(abs(a + c / 2 - x) < .4 * fw / px * 1.5 and abs(b + d / 2 - y) < .4 * fh / px * 1.5
-                      and .5 < c * px / 1.5 / fw < 2 for a, b, c, d in found)
-        out["yuz_algilanan"] = ok
+
+        def count(image):
+            found = detect_faces(cv2.resize(image.astype(np.float32), None, fx=1.5, fy=1.5), False)
+            ok = 0
+            for u, w, fw, fh in faces:
+                x, y = grid.to_px((u, w)) * 1.5
+                ok += any(abs(a + c / 2 - x) < .4 * fw / px * 1.5 and abs(b + d / 2 - y) < .4 * fh / px * 1.5
+                          and .5 < c * px / 1.5 / fw < 2 for a, b, c, d in found)
+            return ok
+        out["yuz_algilanan"] = count(soft)
+        out["yuz_hedefte_algilanan"] = count(target)    # kıyas: aynı algılayıcı hedefin kendisinde
         out["hucre_yuz"] = float(min(f[2] for f in faces) / p.pitch)
     return {k: (round(v, 4) if isinstance(v, float) else v) for k, v in out.items()}, raw, soft

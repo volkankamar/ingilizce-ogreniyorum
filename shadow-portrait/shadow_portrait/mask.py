@@ -6,7 +6,7 @@ import numpy as np
 import shapely
 import shapely.affinity
 from scipy import ndimage as ndi
-from .imaging import detect_faces, person_mask, to_tone
+from .imaging import faces_of, person_mask, to_tone
 
 PX = 0.2   # iç raster çözünürlüğü (mm)
 
@@ -118,7 +118,7 @@ def _warp(img, src_c, scale, g, dst_c, fill):
 def compose_target(img, p, form) -> Target:
     g = Grid.around(form.window.bounds)
     win = g.inside(form.window)
-    faces = detect_faces(img) if p.mode in ("nokta", "cizgi", "siyahbeyaz", "siluet") else []
+    faces = faces_of(img, p)
     flat = img.ndim == 2
     pm = person_mask(img, faces) if (p.remove_bg and not flat) else None
     if p.mode == "siluet":
@@ -130,7 +130,7 @@ def compose_target(img, p, form) -> Target:
     elif flat:
         tone = img.astype(np.float32) / 255
     else:
-        tone = to_tone(img, p, pm)
+        tone = to_tone(img, p, pm, faces)
     H, W = tone.shape
     edge = np.r_[tone[0], tone[:, 0], tone[:, -1]]
     fill = p.background if pm is not None and p.mode != "siluet" else float(np.median(edge))
@@ -158,8 +158,17 @@ def compose_target(img, p, form) -> Target:
             uc = a + ww * inset + (k + .5) * tw + off
             wc = d - wh * inset - (r + .5) * th
             sc = min(tw / (1.42 * fw), th / (1.78 * fh)) * p.zoom
-            t = _warp(tone, (x + fw / 2, y + fh * .52), sc, g, (uc, wc), fill)
-            fm = _warp(fg_src, (x + fw / 2, y + fh * .52), sc, g, (uc, wc), 0)
+            src, tn, fs = (x + fw / 2, y + fh * .52), tone, fg_src
+            if pm is not None:         # kişiyi tek başına ayır: arkadaki kişi zemine karışmasın
+                x0, x1 = max(0, int(x - 1.1 * fw)), min(W, int(x + 2.1 * fw))
+                y0, y1 = max(0, int(y - 1.0 * fh)), min(H, int(y + 2.4 * fh))
+                f0 = (x - x0, y - y0, fw, fh)
+                fs = person_mask(img[y0:y1, x0:x1], [f0])
+                tn = (1 - (fs > .5)).astype(np.float32) if p.mode == "siluet" else \
+                    to_tone(img[y0:y1, x0:x1], p, fs, [f0])
+                src = (src[0] - x0, src[1] - y0)
+            t = _warp(tn, src, sc, g, (uc, wc), fill)
+            fm = _warp(fs, src, sc, g, (uc, wc), 0)
             soft = lambda v, h: np.clip((h - np.abs(v)) / 2.5, 0, 1)
             m2 = np.outer(soft(w - wc, th / 2), soft(u - uc, tw / 2))
             canvas = canvas * (1 - m2) + t * m2

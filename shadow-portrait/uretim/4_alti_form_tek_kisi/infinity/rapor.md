@@ -5,7 +5,7 @@
 ## Uygunluk
 
 - **UYARI**: En küçük yüzde yatayda 19 delik var; kişi benzerliği zayıf olabilir (22+ önerilir).
-- **UYARI**: Işık kapalıyken de portre tam karşıdan seçilebilir (benzerlik 0.75). Daha soyut görünüm için Spiral formunu kullanın.
+- **UYARI**: Işık kapalıyken de portre tam karşıdan seçilebilir (benzerlik 0.83). Daha soyut görünüm için Spiral formunu kullanın.
 - **UYARI**: 219 mm2 dik sarkma var; dilimleyicide destek açın.
 - **BİLGİ**: Sayısal ölçütler sağlandı. Bu bir simülasyon sonucudur; fiziksel baskıyla doğrulanmadı.
 
@@ -18,25 +18,26 @@
 | Yarı gölge, duvarda (geometrik) | 7,955 mm |
 | Yarı gölge, heykel düzlemi karşılığı | 2,431 mm |
 | Dış kenar %10-90 geçişi (ışın takibi) | 5,305 mm |
-| Portre aydınlanması, 95. yüzdelik | 5,970 lüks (40 lm varsayımıyla) |
+| Portre aydınlanması, 95. yüzdelik | 7,387 lüks (40 lm varsayımıyla) |
 
 ## Hedefe benzerlik
 
 | Ölçüt | Değer |
 |---|---|
-| Benzerlik (korelasyon, delik ölçeğinde) | 0,985 |
-| SSIM (delik ölçeğinde) | 0,935 |
-| SSIM (ham, delikler tek tek görünür) | 0,315 |
-| RMS ton hatası | 0,048 |
-| Silüet uyumu (IoU) | 0,883 |
-| Kontrast oranı (açık : koyu, ortam ışığı dahil) | 6,760 |
-| Yüz ayrıntısı korunumu, ortalama | 0,960 |
-| Yüz ayrıntısı korunumu, en zayıf yüz | 0,960 |
+| Benzerlik (korelasyon, delik ölçeğinde) | 0,991 |
+| SSIM (delik ölçeğinde) | 0,918 |
+| SSIM (ham, delikler tek tek görünür) | 0,323 |
+| RMS ton hatası | 0,057 |
+| Silüet uyumu (IoU) | 0,884 |
+| Kontrast oranı (açık : koyu, ortam ışığı dahil) | 7,291 |
+| Yüz ayrıntısı korunumu, ortalama | 0,946 |
+| Yüz ayrıntısı korunumu, en zayıf yüz | 0,946 |
 | Hedefteki yüz sayısı | 1 |
 | Gölgede yazılımın algıladığı yüz | 1 |
+| Kıyas: hedefte algılanan yüz | 1 |
 | En küçük yüzde yatay delik sayısı | 19,057 |
-| Kontrol: düz gri görüntünün SSIM'i | 0,465 |
-| Kontrol: ters çevrilmiş hedefin SSIM'i | 0,635 |
+| Kontrol: düz gri görüntünün SSIM'i | 0,422 |
+| Kontrol: ters çevrilmiş hedefin SSIM'i | 0,582 |
 
 ## Işık kapalıyken portre ne kadar seçiliyor?
 
@@ -44,16 +45,16 @@ Deliklerden görünen desen ile hedefin korelasyonu; 0 soyut, 1 portre açıkça
 
 | Bakış | Değer |
 |---|---|
-| LED konumu | 0,858 |
-| Karşıdan 1,5 m | 0,748 |
-| 20° yandan | 0,380 |
+| LED konumu | 0,932 |
+| Karşıdan 1,5 m | 0,834 |
+| 20° yandan | 0,461 |
 | 40° yandan | -0,011 |
 
 ## Geometri doğrulaması
 
 | Parça | Kapalı ağ | Gövde | Üçgen | Hacim cm3 | Baskı ölçüsü mm | Sığar |
 |---|---|---|---|---|---|---|
-| panel_1 | evet | 1 | 88334 | 63,2 | 154,4 x 20,5 x 207,3 | evet |
+| panel_1 | evet | 1 | 88124 | 62,1 | 154,4 x 20,5 x 207,3 | evet |
 | taban_govde | evet | 1 | 16858 | 133,7 | 150,0 x 120,0 x 30,0 | evet |
 | taban_damar | evet | 26 | 14360 | 1,9 | 146,0 x 116,0 x 0,6 | evet |
 | taban_kapak | evet | 1 | 1760 | 40,5 | 143,5 x 113,5 x 2,5 | evet |
@@ -69,4 +70,4 @@ Deliklerden görünen desen ile hedefin korelasyonu; 0 soyut, 1 portre açıkça
 - Kabartma dışındaki desteksiz sarkma alanı (yataydan 40 dereceden yatık): 219 mm2
 - LED uzaklık ayar aralığı: 180-252 mm
 - LED soğutucusu için kaba sıcaklık tahmini (1 W, 26 cm2 yüzey, 25 °C oda): 54 °C; ölçülmedi
-- Kaba plastik üst sınırı (tam dolu, PLA): 373 g
+- Kaba plastik üst sınırı (tam dolu, PLA): 372 g

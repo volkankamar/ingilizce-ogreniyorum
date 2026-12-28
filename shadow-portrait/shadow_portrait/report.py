@@ -188,7 +188,8 @@ def markdown(d, r):
                  ssim_ham="SSIM (ham, delikler tek tek görünür)", rms_hata="RMS ton hatası",
                  siluet_iou="Silüet uyumu (IoU)", kontrast_orani="Kontrast oranı (açık : koyu, ortam ışığı dahil)", yuz_detay="Yüz ayrıntısı korunumu, ortalama",
                  yuz_detay_en_dusuk="Yüz ayrıntısı korunumu, en zayıf yüz", yuz_sayisi="Hedefteki yüz sayısı",
-                 yuz_algilanan="Gölgede yazılımın algıladığı yüz", hucre_yuz="En küçük yüzde yatay delik sayısı",
+                 yuz_algilanan="Gölgede yazılımın algıladığı yüz",
+                 yuz_hedefte_algilanan="Kıyas: hedefte algılanan yüz", hucre_yuz="En küçük yüzde yatay delik sayısı",
                  kontrol_ssim_duz="Kontrol: düz gri görüntünün SSIM'i", kontrol_ssim_ayna="Kontrol: ters çevrilmiş hedefin SSIM'i")
     x += [f"| {t} | {f(m[k])} |" for k, t in names.items() if k in m]
     if "baski" in r:

@@ -274,3 +274,35 @@ def test_bench_kit_is_valid():
     assert (ray ^ ap).volume() < .01
     for m in plates:
         assert (ray ^ m).volume() < .01
+
+
+def test_manual_faces_override_detection(tmp_path, family):
+    """Elle işaretlenen yüzler kullanılır ve projeyle birlikte saklanır."""
+    from shadow_portrait.forms import build_form
+    from shadow_portrait.mask import compose_target
+    p = Params(form="spiral", layout="kolaj", faces=[[.208, .35, .18], [.775, .36, .17]])
+    p.save(tmp_path / "a.json")
+    p = Params.load(tmp_path / "a.json")
+    assert len(compose_target(family, p, build_form(p)).faces) == 2
+
+
+def test_gui_mark_face():
+    pytest.importorskip("PySide6")
+    from PySide6.QtCore import QPoint, Qt
+    from PySide6.QtTest import QTest
+    from PySide6.QtWidgets import QApplication
+    from shadow_portrait.gui import Main
+    app = QApplication.instance() or QApplication([])
+    w = Main()
+    w.show()
+    w.set_image(samples.family_image(), "örnek")
+    app.processEvents()
+    n, c = len(w.photo.faces), w.photo.rect().center()
+    QTest.mousePress(w.photo, Qt.LeftButton, Qt.NoModifier, c)
+    QTest.mouseMove(w.photo, c + QPoint(30, 0))
+    QTest.mouseRelease(w.photo, Qt.LeftButton, Qt.NoModifier, c + QPoint(30, 0))
+    assert len(w.params().faces) == n + 1
+    assert w.params().faces[-1][:2] == pytest.approx([.5, .5], abs=.02)
+    QTest.mouseClick(w.photo, Qt.RightButton, Qt.NoModifier, c)
+    assert len(w.params().faces) == n
+    w.close()

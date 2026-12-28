@@ -22,7 +22,8 @@ bilgisayarda çalıştırılmadı.
 
 ![Arayüz](docs/arayuz.png)
 
-1. **JPG / PNG yükle.** Yüzler otomatik bulunur. Birden çok kişi varsa *Yüz kolajı* yerleşimini seçin.
+1. **JPG / PNG yükle.** Bulunan yüzler turuncu kutuyla gösterilir. Gözlüklü veya küçük yüzler kaçabilir:
+   eksik yüzü merkezinden sürükleyerek çizin, yanlış kutuyu sağ tıkla silin. Birden çok kişi varsa *Yüz kolajı* yerleşimini seçin.
 2. Formu, ölçüleri, LED ve duvar uzaklığını ayarlayın.
 3. **Hesapla ve simüle et.** Hedef ile hesaplanan gölge yan yana gelir. `HATA` satırı varsa tasarım uygun değildir.
 4. **STL / 3MF ve rapor dışa aktar.**
@@ -33,9 +34,12 @@ Komut satırı:
 baslat.bat uret aile.jpg --form spiral --yerlesim kolaj --cikti uretim\ozel\aile
 baslat.bat uret aile.jpg --form family_bond --ayar width=200 --ayar base_width=200 --ayar total_height=265 ^
            --ayar light_distance=245 --ayar light_height=130 --cikti uretim\ozel\buyuk
+baslat.bat uret aile.jpg --yerlesim kolaj --yuz 44.8,44.2,7.2 --yuz 54.9,47.0,6.8 --cikti uretim\ozel\elle
 baslat.bat test-seti --isim "YILMAZ" --foto portre.jpg --cikti uretim\ozel\test
 baslat.bat toplu siparisler.json
 ```
+
+`--yuz x,y,genişlik`: yüz merkezi ve genişliği, fotoğrafın yüzdesi.
 
 `siparisler.json`: `[{"foto": "a.jpg", "cikti": "a", "ayarlar": {"form": "spiral", "layout": "kolaj"}}]`
 

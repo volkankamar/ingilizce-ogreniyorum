@@ -16,25 +16,26 @@
 | Yarı gölge, duvarda (geometrik) | 7,955 mm |
 | Yarı gölge, heykel düzlemi karşılığı | 2,431 mm |
 | Dış kenar %10-90 geçişi (ışın takibi) | 5,070 mm |
-| Portre aydınlanması, 95. yüzdelik | 6,415 lüks (40 lm varsayımıyla) |
+| Portre aydınlanması, 95. yüzdelik | 7,358 lüks (40 lm varsayımıyla) |
 
 ## Hedefe benzerlik
 
 | Ölçüt | Değer |
 |---|---|
-| Benzerlik (korelasyon, delik ölçeğinde) | 0,979 |
-| SSIM (delik ölçeğinde) | 0,895 |
-| SSIM (ham, delikler tek tek görünür) | 0,276 |
-| RMS ton hatası | 0,070 |
-| Silüet uyumu (IoU) | 0,892 |
-| Kontrast oranı (açık : koyu, ortam ışığı dahil) | 6,827 |
-| Yüz ayrıntısı korunumu, ortalama | 0,944 |
-| Yüz ayrıntısı korunumu, en zayıf yüz | 0,936 |
+| Benzerlik (korelasyon, delik ölçeğinde) | 0,981 |
+| SSIM (delik ölçeğinde) | 0,891 |
+| SSIM (ham, delikler tek tek görünür) | 0,281 |
+| RMS ton hatası | 0,074 |
+| Silüet uyumu (IoU) | 0,894 |
+| Kontrast oranı (açık : koyu, ortam ışığı dahil) | 6,856 |
+| Yüz ayrıntısı korunumu, ortalama | 0,931 |
+| Yüz ayrıntısı korunumu, en zayıf yüz | 0,915 |
 | Hedefteki yüz sayısı | 4 |
 | Gölgede yazılımın algıladığı yüz | 4 |
+| Kıyas: hedefte algılanan yüz | 4 |
 | En küçük yüzde yatay delik sayısı | 18,198 |
-| Kontrol: düz gri görüntünün SSIM'i | 0,217 |
-| Kontrol: ters çevrilmiş hedefin SSIM'i | 0,199 |
+| Kontrol: düz gri görüntünün SSIM'i | 0,203 |
+| Kontrol: ters çevrilmiş hedefin SSIM'i | 0,201 |
 
 ## Baskı çözünürlüğünün etkisi
 
@@ -42,11 +43,11 @@ Deliklerin her kenarı 0,1 mm daraltıldı ve köşeler 0,16 mm katmana yuvarlan
 
 | Ölçüt | İdeal | Baskı etkili |
 |---|---|---|
-| SSIM (delik ölçeğinde) | 0,895 | 0,874 |
-| Benzerlik (korelasyon, delik ölçeğinde) | 0,979 | 0,974 |
-| Yüz ayrıntısı korunumu, ortalama | 0,944 | 0,944 |
+| SSIM (delik ölçeğinde) | 0,891 | 0,868 |
+| Benzerlik (korelasyon, delik ölçeğinde) | 0,981 | 0,973 |
+| Yüz ayrıntısı korunumu, ortalama | 0,931 | 0,935 |
 | Gölgede yazılımın algıladığı yüz | 4 | 4 |
-| Ortalama aydınlanma (lüks) | 2,934 | 1,985 |
+| Ortalama aydınlanma (lüks) | 3,561 | 2,472 |
 
 ## Hassasiyet
 
@@ -54,25 +55,25 @@ Duvar görüntüsü, kaymanın kendisi değil bozulma ölçülsün diye izdüş�
 
 | Durum | SSIM | Korelasyon | Yüz ayrıntısı | Algılanan yüz |
 |---|---|---|---|---|
-| LED yana -10 mm | 0,756 | 0,916 | 0,898 | 4 |
-| LED yana -5 mm | 0,860 | 0,968 | 0,933 | 4 |
-| LED yana +5 mm | 0,870 | 0,974 | 0,940 | 4 |
-| LED yana +10 mm | 0,763 | 0,930 | 0,915 | 4 |
-| LED yukarı/aşağı -10 mm | 0,766 | 0,928 | 0,906 | 4 |
-| LED ileri/geri -10 mm | 0,881 | 0,976 | 0,941 | 4 |
-| LED yukarı/aşağı +10 mm | 0,770 | 0,928 | 0,904 | 4 |
-| LED ileri/geri +10 mm | 0,874 | 0,972 | 0,941 | 4 |
-| Heykel 3° dönük | 0,774 | 0,947 | 0,880 | 4 |
-| Heykel 8° dönük | 0,587 | 0,811 | 0,666 | 4 |
-| Duvar 250 mm | 0,891 | 0,978 | 0,938 | 4 |
-| Duvar 350 mm | 0,892 | 0,978 | 0,940 | 4 |
-| Duvar 700 mm | 0,887 | 0,978 | 0,946 | 4 |
-| Duvar 1000 mm | 0,883 | 0,978 | 0,947 | 4 |
-| Işık açıklığı 0,5 mm | 0,869 | 0,975 | 0,935 | 4 |
-| Işık açıklığı 1,5 mm | 0,882 | 0,978 | 0,936 | 4 |
-| Işık açıklığı 2,5 mm | 0,886 | 0,978 | 0,939 | 4 |
-| Işık açıklığı 3,5 mm | 0,888 | 0,978 | 0,943 | 4 |
-| Işık açıklığı 5,0 mm | 0,897 | 0,978 | 0,947 | 4 |
+| LED yana -10 mm | 0,755 | 0,914 | 0,894 | 4 |
+| LED yana -5 mm | 0,858 | 0,971 | 0,926 | 4 |
+| LED yana +5 mm | 0,862 | 0,974 | 0,925 | 4 |
+| LED yana +10 mm | 0,762 | 0,917 | 0,899 | 4 |
+| LED yukarı/aşağı -10 mm | 0,762 | 0,926 | 0,892 | 4 |
+| LED ileri/geri -10 mm | 0,879 | 0,977 | 0,930 | 4 |
+| LED yukarı/aşağı +10 mm | 0,764 | 0,927 | 0,899 | 4 |
+| LED ileri/geri +10 mm | 0,878 | 0,976 | 0,930 | 4 |
+| Heykel 3° dönük | 0,778 | 0,949 | 0,877 | 4 |
+| Heykel 8° dönük | 0,613 | 0,828 | 0,632 | 4 |
+| Duvar 250 mm | 0,889 | 0,980 | 0,926 | 4 |
+| Duvar 350 mm | 0,890 | 0,980 | 0,928 | 4 |
+| Duvar 700 mm | 0,886 | 0,980 | 0,935 | 4 |
+| Duvar 1000 mm | 0,884 | 0,980 | 0,936 | 4 |
+| Işık açıklığı 0,5 mm | 0,872 | 0,978 | 0,928 | 4 |
+| Işık açıklığı 1,5 mm | 0,878 | 0,979 | 0,926 | 4 |
+| Işık açıklığı 2,5 mm | 0,883 | 0,980 | 0,928 | 4 |
+| Işık açıklığı 3,5 mm | 0,887 | 0,980 | 0,932 | 4 |
+| Işık açıklığı 5,0 mm | 0,897 | 0,980 | 0,936 | 4 |
 
 ## Işık kapalıyken portre ne kadar seçiliyor?
 
@@ -80,17 +81,17 @@ Deliklerden görünen desen ile hedefin korelasyonu; 0 soyut, 1 portre açıkça
 
 | Bakış | Değer |
 |---|---|
-| LED konumu | 0,883 |
-| Karşıdan 1,5 m | 0,239 |
-| 20° yandan | 0,175 |
-| 40° yandan | 0,051 |
+| LED konumu | 0,935 |
+| Karşıdan 1,5 m | 0,283 |
+| 20° yandan | 0,217 |
+| 40° yandan | 0,087 |
 
 ## Geometri doğrulaması
 
 | Parça | Kapalı ağ | Gövde | Üçgen | Hacim cm3 | Baskı ölçüsü mm | Sığar |
 |---|---|---|---|---|---|---|
-| panel_1 | evet | 1 | 43450 | 45,8 | 151,6 x 205,2 x 6,0 | evet |
-| panel_2 | evet | 1 | 48160 | 51,3 | 164,6 x 214,7 x 6,0 | evet |
+| panel_1 | evet | 1 | 48826 | 44,7 | 151,6 x 205,2 x 6,0 | evet |
+| panel_2 | evet | 1 | 47488 | 50,6 | 164,6 x 214,7 x 6,0 | evet |
 | taban_govde | evet | 1 | 16058 | 141,3 | 150,0 x 120,0 x 30,0 | evet |
 | taban_damar | evet | 30 | 13512 | 1,7 | 146,0 x 116,0 x 0,6 | evet |
 | taban_kapak | evet | 1 | 1760 | 40,5 | 143,5 x 113,5 x 2,5 | evet |
@@ -106,4 +107,4 @@ Deliklerden görünen desen ile hedefin korelasyonu; 0 soyut, 1 portre açıkça
 - Kabartma dışındaki desteksiz sarkma alanı (yataydan 40 dereceden yatık): 0 mm2
 - LED uzaklık ayar aralığı: 180-252 mm
 - LED soğutucusu için kaba sıcaklık tahmini (1 W, 26 cm2 yüzey, 25 °C oda): 54 °C; ölçülmedi
-- Kaba plastik üst sınırı (tam dolu, PLA): 424 g
+- Kaba plastik üst sınırı (tam dolu, PLA): 422 g

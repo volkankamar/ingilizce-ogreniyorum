@@ -19,6 +19,12 @@ def _params(a):
         if k not in t:
             raise SystemExit(f"Bilinmeyen ayar: {k}\nGeçerli: {', '.join(t)}")
         setattr(p, k, v.lower() in ("1", "true", "evet") if t[k] is bool else t[k](v.replace(",", ".") if t[k] is float else v))
+    if a.yuz:
+        try:
+            p.faces = [[float(v) / 100 for v in y.split(",")] for y in a.yuz]
+            assert all(len(y) == 3 for y in p.faces)
+        except (ValueError, AssertionError):
+            raise SystemExit("--yuz biçimi: x,y,genişlik (yüzde olarak, ör. 44.8,44.6,6.9)")
     for k in ("form", "mode", "layout"):
         if getattr(a, k):
             setattr(p, k, getattr(a, k))
@@ -78,6 +84,8 @@ def main(argv=None):
         q.add_argument("--layout", "--yerlesim", choices=("tek", "kolaj"))
         q.add_argument("--proje", help="kayıtlı proje.shadow.json")
         q.add_argument("--ayar", action="append", metavar="AD=DEĞER")
+        q.add_argument("--yuz", action="append", metavar="X,Y,G",
+                       help="yüz merkezi ve genişliği, fotoğrafın yüzdesi; her yüz için bir kez")
         q.add_argument("--hizli", action="store_true", help="hassasiyet taramasını atla")
         q.add_argument("--stlsiz", action="store_true", help="yalnız 3MF yaz")
     for q in (u, o, t):

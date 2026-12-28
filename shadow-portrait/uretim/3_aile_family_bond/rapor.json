@@ -1,26 +1,27 @@
 {
  "olcutler": {
-  "ssim_ham": 0.3506,
-  "ssim": 0.8946,
-  "benzerlik": 0.981,
-  "rms_hata": 0.0673,
-  "kontrol_ssim_duz": 0.2077,
-  "kontrol_ssim_ayna": 0.1682,
-  "siluet_iou": 0.8739,
-  "kontrast_orani": 6.9848,
+  "ssim_ham": 0.3467,
+  "ssim": 0.8978,
+  "benzerlik": 0.9821,
+  "rms_hata": 0.0718,
+  "kontrol_ssim_duz": 0.199,
+  "kontrol_ssim_ayna": 0.1715,
+  "siluet_iou": 0.8715,
+  "kontrast_orani": 7.0501,
   "yuz_sayisi": 4,
-  "yuz_detay": 0.9436,
-  "yuz_detay_en_dusuk": 0.9373,
+  "yuz_detay": 0.9419,
+  "yuz_detay_en_dusuk": 0.9272,
   "yuz_algilanan": 4,
+  "yuz_hedefte_algilanan": 4,
   "hucre_yuz": 18.3052
  },
  "geometri": {
   "parcalar": {
    "panel_1": {
-    "ucgen": 103814,
+    "ucgen": 107360,
     "kapali": true,
     "govde_sayisi": 1,
-    "hacim_cm3": 66.32,
+    "hacim_cm3": 64.78,
     "olcu_mm": [
      151.6,
      20.4,
@@ -158,145 +159,150 @@
  },
  "hassasiyet": {
   "LED yana -10 mm": {
-   "ssim": 0.8341,
-   "benzerlik": 0.9382,
-   "yuz_detay": 0.9339,
+   "ssim": 0.8405,
+   "benzerlik": 0.9353,
+   "yuz_detay": 0.9277,
    "yuz_algilanan": 4
   },
   "LED yana -5 mm": {
-   "ssim": 0.8807,
-   "benzerlik": 0.9749,
-   "yuz_detay": 0.9425,
+   "ssim": 0.8855,
+   "benzerlik": 0.9755,
+   "yuz_detay": 0.9392,
    "yuz_algilanan": 4
   },
   "LED yana +5 mm": {
-   "ssim": 0.8775,
-   "benzerlik": 0.9761,
-   "yuz_detay": 0.9404,
+   "ssim": 0.8829,
+   "benzerlik": 0.9776,
+   "yuz_detay": 0.9406,
    "yuz_algilanan": 4
   },
   "LED yana +10 mm": {
-   "ssim": 0.8314,
-   "benzerlik": 0.9459,
-   "yuz_detay": 0.9312,
+   "ssim": 0.8391,
+   "benzerlik": 0.9379,
+   "yuz_detay": 0.9316,
    "yuz_algilanan": 4
   },
   "LED yukarı/aşağı -10 mm": {
-   "ssim": 0.8476,
+   "ssim": 0.8519,
    "benzerlik": 0.9464,
-   "yuz_detay": 0.9329,
+   "yuz_detay": 0.9265,
    "yuz_algilanan": 4
   },
   "LED ileri/geri -10 mm": {
-   "ssim": 0.8943,
-   "benzerlik": 0.9807,
-   "yuz_detay": 0.9424,
+   "ssim": 0.8952,
+   "benzerlik": 0.9813,
+   "yuz_detay": 0.9406,
    "yuz_algilanan": 4
   },
   "LED yukarı/aşağı +10 mm": {
-   "ssim": 0.8501,
-   "benzerlik": 0.9454,
-   "yuz_detay": 0.9343,
+   "ssim": 0.8484,
+   "benzerlik": 0.9404,
+   "yuz_detay": 0.9377,
    "yuz_algilanan": 4
   },
   "LED ileri/geri +10 mm": {
-   "ssim": 0.8827,
-   "benzerlik": 0.9752,
-   "yuz_detay": 0.943,
+   "ssim": 0.8893,
+   "benzerlik": 0.9786,
+   "yuz_detay": 0.9404,
    "yuz_algilanan": 4
   },
   "Heykel 3° dönük": {
-   "ssim": 0.8739,
-   "benzerlik": 0.9751,
-   "yuz_detay": 0.9335,
+   "ssim": 0.878,
+   "benzerlik": 0.9758,
+   "yuz_detay": 0.9279,
    "yuz_algilanan": 4
   },
   "Heykel 8° dönük": {
-   "ssim": 0.8051,
-   "benzerlik": 0.9456,
-   "yuz_detay": 0.8648,
+   "ssim": 0.8028,
+   "benzerlik": 0.9453,
+   "yuz_detay": 0.8508,
    "yuz_algilanan": 4
   },
   "Duvar 250 mm": {
-   "ssim": 0.8907,
-   "benzerlik": 0.9796,
-   "yuz_detay": 0.9396,
+   "ssim": 0.8962,
+   "benzerlik": 0.9811,
+   "yuz_detay": 0.9388,
    "yuz_algilanan": 4
   },
   "Duvar 350 mm": {
-   "ssim": 0.8912,
-   "benzerlik": 0.9801,
-   "yuz_detay": 0.9407,
+   "ssim": 0.8967,
+   "benzerlik": 0.9816,
+   "yuz_detay": 0.9387,
    "yuz_algilanan": 4
   },
   "Duvar 700 mm": {
-   "ssim": 0.8937,
-   "benzerlik": 0.9814,
-   "yuz_detay": 0.9456,
+   "ssim": 0.8949,
+   "benzerlik": 0.9823,
+   "yuz_detay": 0.9436,
    "yuz_algilanan": 4
   },
   "Duvar 1000 mm": {
-   "ssim": 0.8885,
-   "benzerlik": 0.9804,
-   "yuz_detay": 0.9477,
+   "ssim": 0.8905,
+   "benzerlik": 0.9812,
+   "yuz_detay": 0.9465,
    "yuz_algilanan": 4
   },
   "Işık açıklığı 0,5 mm": {
-   "ssim": 0.8816,
-   "benzerlik": 0.9797,
-   "yuz_detay": 0.9332,
+   "ssim": 0.8805,
+   "benzerlik": 0.9803,
+   "yuz_detay": 0.9312,
    "yuz_algilanan": 4
   },
   "Işık açıklığı 1,5 mm": {
-   "ssim": 0.8857,
-   "benzerlik": 0.9801,
-   "yuz_detay": 0.9373,
+   "ssim": 0.8844,
+   "benzerlik": 0.9809,
+   "yuz_detay": 0.9357,
    "yuz_algilanan": 4
   },
   "Işık açıklığı 2,5 mm": {
-   "ssim": 0.883,
-   "benzerlik": 0.9799,
-   "yuz_detay": 0.9402,
+   "ssim": 0.889,
+   "benzerlik": 0.9809,
+   "yuz_detay": 0.9397,
    "yuz_algilanan": 4
   },
   "Işık açıklığı 3,5 mm": {
-   "ssim": 0.8955,
-   "benzerlik": 0.9809,
-   "yuz_detay": 0.9429,
+   "ssim": 0.8964,
+   "benzerlik": 0.9817,
+   "yuz_detay": 0.9409,
    "yuz_algilanan": 4
   },
   "Işık açıklığı 5,0 mm": {
-   "ssim": 0.9001,
-   "benzerlik": 0.9802,
-   "yuz_detay": 0.9461,
+   "ssim": 0.9043,
+   "benzerlik": 0.981,
+   "yuz_detay": 0.9456,
    "yuz_algilanan": 4
   }
  },
  "baski": {
-  "ssim_ham": 0.3002,
-  "ssim": 0.8748,
-  "benzerlik": 0.9755,
-  "rms_hata": 0.0971,
-  "kontrol_ssim_duz": 0.203,
-  "kontrol_ssim_ayna": 0.165,
-  "siluet_iou": 0.8863,
-  "kontrast_orani": 5.3966,
+  "ssim_ham": 0.2916,
+  "ssim": 0.876,
+  "benzerlik": 0.974,
+  "rms_hata": 0.1055,
+  "kontrol_ssim_duz": 0.1936,
+  "kontrol_ssim_ayna": 0.1697,
+  "siluet_iou": 0.8106,
+  "kontrast_orani": 5.6147,
   "yuz_sayisi": 4,
-  "yuz_detay": 0.9432,
-  "yuz_detay_en_dusuk": 0.9384,
+  "yuz_detay": 0.9442,
+  "yuz_detay_en_dusuk": 0.9369,
   "yuz_algilanan": 4,
+  "yuz_hedefte_algilanan": 4,
   "hucre_yuz": 18.3052
  },
  "soyutluk": {
-  "LED konumu": 0.958,
-  "Karşıdan 1,5 m": 0.587,
-  "20° yandan": 0.382,
-  "40° yandan": 0.074
+  "LED konumu": 0.96,
+  "Karşıdan 1,5 m": 0.617,
+  "20° yandan": 0.38,
+  "40° yandan": 0.081
  },
  "uygunluk": [
   [
    "UYARI",
    "En küçük yüzde yatayda 18 delik var; kişi benzerliği zayıf olabilir (22+ önerilir)."
+  ],
+  [
+   "UYARI",
+   "Işık kapalıyken de portre tam karşıdan seçilebilir (benzerlik 0.62). Daha soyut görünüm için Spiral formunu kullanın."
   ],
   [
    "UYARI",

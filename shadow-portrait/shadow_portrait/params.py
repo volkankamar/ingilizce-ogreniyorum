@@ -1,7 +1,7 @@
 """Tüm tasarım parametreleri (mm). JSON olarak kaydedilip yeniden açılabilir."""
 from __future__ import annotations
 import json
-from dataclasses import asdict, dataclass, fields
+from dataclasses import asdict, dataclass, field, fields
 
 
 @dataclass
@@ -9,16 +9,19 @@ class Params:
     # --- görüntü ---
     mode: str = "nokta"            # nokta | cizgi | siyahbeyaz | siluet
     remove_bg: bool = True
-    background: float = 0.80       # arka plan tonu (0 siyah - 1 beyaz)
-    contrast: float = 1.25
+    background: float = 0.95       # arka plan tonu (0 siyah - 1 beyaz)
+    contrast: float = 1.1
     brightness: float = 0.0
-    detail: float = 0.6            # 0-1 yerel kontrast + keskinleştirme
+    detail: float = 0.5            # 0-1 yerel kontrast + keskinleştirme
     threshold: float = 0.5
+    face_tone: float = 0.74        # her yüzün ortanca tonu buna çekilir (0: kapalı)
     gamma: float = 1.8             # hedef ton -> ışık geçirgenliği üssü
     layout: str = "tek"            # tek | kolaj (yüzler ayrı ayrı büyütülür)
     zoom: float = 1.0
     shift_x: float = 0.0           # pencere genişliğinin oranı
     shift_y: float = 0.0
+    # elle işaretlenen yüzler: [merkez x, merkez y, genişlik], fotoğraf en/boyuna oranla
+    faces: list = field(default_factory=list)
     # --- heykel ---
     form: str = "spiral"
     width: float = 150.0

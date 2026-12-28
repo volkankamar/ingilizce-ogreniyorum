@@ -41,22 +41,23 @@ portre taramasında ham SSIM, 0,5 mm açıklıkta 0,10 iken 3,5 mm'de 0,38 oldu.
 Kaynak: [Mitra & Pauly, Shadow Art](https://infoscience.epfl.ch/record/149329),
 [Neural Shadow Art](https://arxiv.org/html/2411.19161v2).
 
-## Sayısal sonuçlar (simülasyon, 150 x 220 mm, sentetik aile, kolaj)
+## Sayısal sonuçlar (simülasyon, kolaj; belirtilmedikçe 150 x 220 mm)
 
-| | Spiral | Family Bond |
-|---|---|---|
-| SSIM, delik ölçeğinde | 0,9 | 0,89 |
-| SSIM, ham | 0,28 | 0,35 |
-| Korelasyon | 0,98 | 0,98 |
-| Silüet uyumu (IoU) | 0,89 | 0,87 |
-| Yüz ayrıntısı korunumu | 0,94 | 0,94 |
-| Kontrast oranı | 6,83 | 6,98 |
-| Algılanan yüz | 4/4 | 4/4 |
-| Baskı etkisiyle SSIM | 0,87 | 0,87 |
-| LED 10 mm yana kayınca SSIM | 0,76 | 0,83 |
-| Işık kapalı, karşıdan benzerlik | 0,24 | 0,59 |
+| | Spiral, sentetik | Family Bond, sentetik | Spiral, gerçek fotoğraf | Spiral 190 x 255 ince desen, gerçek fotoğraf |
+|---|---|---|---|---|
+| SSIM, delik ölçeğinde | 0,89 | 0,9 | 0,9 | 0,88 |
+| SSIM, ham | 0,28 | 0,35 | 0,28 | 0,38 |
+| Korelasyon | 0,98 | 0,98 | 0,97 | 0,98 |
+| Silüet uyumu (IoU) | 0,89 | 0,87 | 0,85 | 0,87 |
+| Yüz ayrıntısı korunumu | 0,93 | 0,94 | 0,9 | 0,92 |
+| Kontrast oranı | 6,86 | 7,05 | 6,22 | 6,89 |
+| Yüz başına delik | 18 | 18 | 18 | 26 |
+| Algılanan yüz (hedefte algılanan) | 4/4 (4/4) | 4/4 (4/4) | 3/4 (4/4) | 3/4 (3/4) |
+| Baskı etkisiyle SSIM | 0,87 | 0,88 | 0,88 | 0,82 |
+| LED 10 mm yana kayınca SSIM | 0,76 | 0,84 | 0,74 | 0,75 |
+| Işık kapalı, karşıdan benzerlik | 0,28 | 0,62 | 0,22 | 0,16 |
 
-Kontrol amaçlı düz gri görüntünün SSIM'i ~0,22'dir. "Delik ölçeğinde SSIM" iki görüntüyü de yarım delik adımıyla
+Kontrol amaçlı düz gri görüntünün SSIM'i 0,2-0,36 arasıdır. "Delik ölçeğinde SSIM" iki görüntüyü de yarım delik adımıyla
 yumuşatır; ham değer çok daha düşüktür ve raporda ayrıca verilir.
 
 ## Dört kişi hangi forma sığar?
@@ -73,7 +74,8 @@ yumuşatır; ham değer çok daha düşüktür ve raporda ayrıca verilir.
 - **Soyutluk:** Tek katmanlı formlarda portre, ışık kapalıyken tam karşıdan kısmen seçilir (benzerlik 0,6-0,7). Yandan kaybolur.
   İki katmanlı Spiral'de karşıdan ~0,24'e iner. "Portre hiç görünmez" vaadi yalnız Spiral için makul.
 - **Kişi benzerliği ölçülmedi.** Yazılım "yüz algılandı" der; "doğru kişi tanındı" demez.
-- **Aile fotoğrafı bu çalışmaya ulaşmadı.** Aile sonuçları çizilmiş sentetik yüzlerdir. Gerçek fotoğrafla tek kişilik test
-  (NASA, kamu malı portre) yapıldı. Kendi fotoğrafınızın sonucu ışığına ve yüz açısına göre değişir.
+- **Gerçek aile fotoğrafı** ile denendi; kişisel olduğu için fotoğraf ve çıktıları depoda yoktur. Deneme üç eksik gösterdi ve
+  düzeltildi: gölgede kalan yüzlerin siyah lekeye dönmesi (yüz başına ton dengeleme), arkadaki kişinin zemine karışması
+  (kişiyi tek başına ayırma) ve gözlüklü ya da küçük yüzlerin bulunamaması (elle işaretleme).
 - **Arka plan kaldırma** (GrabCut) karmaşık arka planlarda hata yapabilir. Yüz bulucu yandan veya çok eğik yüzleri kaçırabilir.
 - Simülasyon, delik içi yansımayı, plastikten sızan ışığı, delik iplenmesini ve duvar dokusunu içermez.

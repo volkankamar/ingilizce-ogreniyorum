@@ -6,13 +6,13 @@ import traceback
 from dataclasses import replace
 import numpy as np
 from PySide6.QtCore import QObject, Qt, QThread, QTimer, QUrl, Signal
-from PySide6.QtGui import QDesktopServices, QImage, QPixmap
+from PySide6.QtGui import QColor, QDesktopServices, QImage, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDoubleSpinBox, QFileDialog, QFormLayout, QGroupBox,
                                QHBoxLayout, QLabel, QLineEdit, QMainWindow, QMessageBox, QProgressBar, QPushButton,
                                QScrollArea, QSizePolicy, QTabWidget, QTextBrowser, QVBoxLayout, QWidget)
 from . import samples
 from .forms import TITLES, build_form
-from .imaging import load_image
+from .imaging import detect_faces, load_image
 from .params import Params
 
 CSS = """
@@ -55,6 +55,64 @@ class ImageBox(QLabel):
             self.setPixmap(self.pm.scaled(self.size(), Qt.KeepAspectRatio, Qt.SmoothTransformation))
 
     def resizeEvent(self, e):
+        self._fit()
+
+
+class PhotoBox(ImageBox):
+    """Fotoğraf üzerinde yüz işaretleme: sol tuşla merkezden sürükle, sağ tıkla sil."""
+    edited = Signal(list)
+
+    def __init__(self, text):
+        super().__init__(text)
+        self.faces, self.start = [], None
+
+    def _fit(self):
+        super()._fit()
+        pm = self.pixmap()
+        if self.pm and not pm.isNull():
+            pm = QPixmap(pm)
+            q = QPainter(pm)
+            q.setPen(QPen(QColor("#f0a040"), 2))
+            for x, y, w in self.faces:
+                r = w * pm.width()
+                q.drawRect(int(x * pm.width() - r / 2), int(y * pm.height() - r / 2), int(r), int(r))
+            q.end()
+            self.setPixmap(pm)
+
+    def pos01(self, e):
+        s = self.pm.size().scaled(self.size(), Qt.KeepAspectRatio)
+        return ((e.position().x() - (self.width() - s.width()) / 2) / s.width(),
+                (e.position().y() - (self.height() - s.height()) / 2) / s.height(), s.height() / s.width())
+
+    def mousePressEvent(self, e):
+        if not self.pm:
+            return
+        x, y, k = self.pos01(e)
+        if e.button() == Qt.RightButton:
+            keep = [f for f in self.faces if abs(f[0] - x) > f[2] / 2 or abs(f[1] - y) * k > f[2] / 2]
+            if len(keep) != len(self.faces):
+                self.faces = keep
+                self._fit()
+                self.edited.emit(self.faces)
+        elif 0 <= x <= 1 and 0 <= y <= 1:
+            self.start = (x, y)
+
+    def mouseMoveEvent(self, e):
+        if self.start:
+            x, y, k = self.pos01(e)
+            w = 2 * max(abs(x - self.start[0]), abs(y - self.start[1]) * k)
+            old = self.faces
+            self.faces = old + [[*self.start, w]]
+            self._fit()
+            self.faces = old
+            self.size_ = w
+
+    def mouseReleaseEvent(self, e):
+        w, self.size_ = getattr(self, "size_", 0), 0
+        if self.start and w > .015:
+            self.faces = self.faces + [[round(float(v), 4) for v in (*self.start, w)]]
+            self.edited.emit(self.faces)
+        self.start = None
         self._fit()
 
 
@@ -189,6 +247,7 @@ class Main(QMainWindow):
         self._num(f, "contrast", "Kontrast", .5, 3, .05, 2, "")
         self._num(f, "brightness", "Parlaklık", -.5, .5, .05, 2, "")
         self._num(f, "detail", "Ayrıntı", 0, 1, .1, 1, "")
+        self._num(f, "face_tone", "Yüz tonu dengeleme", 0, .9, .02, 2, "", "Her yüzü aynı aydınlığa getirir. 0: kapalı")
         self._num(f, "threshold", "Siyah-beyaz eşiği", .1, .9, .05, 2, "")
         self._num(f, "zoom", "Yakınlaştırma", .4, 3, .05, 2, "x")
         self._num(f, "shift_x", "Yatay kaydırma", -.5, .5, .02, 2, "")
@@ -248,8 +307,9 @@ class Main(QMainWindow):
         self.tabs = QTabWidget()
         a = QWidget()
         h = QHBoxLayout(a)
-        self.photo, self.target = ImageBox("Fotoğraf yükleyin"), ImageBox("Hedef önizlemesi")
-        h.addWidget(self._titled("Fotoğraf", self.photo))
+        self.photo, self.target = PhotoBox("Fotoğraf yükleyin"), ImageBox("Hedef önizlemesi")
+        self.photo.edited.connect(self.faces_edited)
+        h.addWidget(self._titled("Fotoğraf: eksik yüzü merkezinden sürükleyerek çizin, yanlışı sağ tıkla silin", self.photo))
         h.addWidget(self._titled("Heykel penceresindeki hedef", self.target))
         self.tabs.addTab(a, "Fotoğraf")
         self.view = View3D()
@@ -293,6 +353,8 @@ class Main(QMainWindow):
             w.setValue(x) if isinstance(w, QDoubleSpinBox) else w.setChecked(x) if isinstance(w, QCheckBox) \
                 else w.setCurrentIndex(w.findData(x))
             w.blockSignals(False)
+        if self.img is not None:
+            self.show_faces()
         self.changed()
 
     def changed(self, *_):
@@ -306,9 +368,24 @@ class Main(QMainWindow):
         self.exp.setEnabled(self.result is not None and not busy)
         self.bar.setVisible(busy)
 
+    def faces_edited(self, faces):
+        self.p = replace(self.p, faces=faces)
+        self.changed()
+
+    def show_faces(self):
+        H, W = self.img.shape[:2]
+        if self.p.faces:
+            self.photo.faces = self.p.faces
+        else:
+            self.photo.faces = [[(x + w / 2) / W, (y + w / 2) / H, w / W] for x, y, w, _ in detect_faces(self.img)]
+        self.photo._fit()
+
     def set_image(self, img, name):
+        if self.img is not None:                 # işaretler önceki fotoğrafa aitti
+            self.p = replace(self.p, faces=[])
         self.img, self.name = img, name
         self.photo.show_array(img)
+        self.show_faces()
         self.tabs.setCurrentIndex(0)
         self.changed()
 

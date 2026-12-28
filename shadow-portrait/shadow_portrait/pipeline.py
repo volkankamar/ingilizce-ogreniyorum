@@ -225,7 +225,8 @@ def verdict(d, sim, geo=None):
         elif h < 22:
             add("UYARI", f"En küçük yüzde yatayda {h:.0f} delik var; kişi benzerliği zayıf olabilir (22+ önerilir).")
         if m.get("yuz_algilanan", 0) < m["yuz_sayisi"]:
-            add("UYARI", f"Yazılım gölgede {m['yuz_sayisi']} yüzden {m['yuz_algilanan']} tanesini algıladı.")
+            add("UYARI", f"Yazılım gölgede {m['yuz_sayisi']} yüzden {m['yuz_algilanan']} tanesini algıladı "
+                         f"(hedef görüntünün kendisinde {m['yuz_hedefte_algilanan']}).")
         if m.get("yuz_detay", 1) < .45:
             add("UYARI", f"Yüz ayrıntısı korunumu düşük ({m['yuz_detay']:.2f}).")
     elif p.mode in ("nokta", "cizgi"):
