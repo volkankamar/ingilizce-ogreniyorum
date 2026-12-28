@@ -26,7 +26,7 @@ Bütün plakalar yatık, 0,16 mm katman, mat siyah PLA.
 ## B. Tam boy heykel
 
 1. Panelleri basın; tıkalı delikleri arkadan ışıkla sayın. %1'den fazlaysa ayarları düzeltip yeniden basın.
-2. LED 220 mm, yükseklik 110 mm, duvar 500 mm. Büyütme 3,27: 150 mm heykel duvarda ~490 mm genişlik verir.
+2. Heykel 150 mm altlık üzerinde; LED 220 mm, taban altından yükseklik 110 mm, duvar 500 mm. Büyütme 3,27: 150 mm heykel duvarda ~490 mm genişlik verir.
 3. LED'i ±5 ve ±10 mm kaydırın, duvarı 350 / 700 / 1000 mm yapın; rapordaki hassasiyet tablosuyla karşılaştırın.
 4. Lüksmetre ile açık ve koyu bölgeyi ölçün. Oranı rapordaki *Kontrast oranı* ile karşılaştırın, `lumens` ayarını gerçeğe göre düzeltin.
 5. Kişileri tanıyan 5 kişiye kim olduklarını sorun. En az 4'ü bilmeli.

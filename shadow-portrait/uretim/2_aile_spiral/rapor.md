@@ -4,6 +4,7 @@
 
 ## Uygunluk
 
+- **BİLGİ**: Heykel en az 110 mm yüksek bir altlıkta durmalı; altlık heykel merkezinden duvara doğru en çok 147 mm uzanabilir.
 - **UYARI**: En küçük yüzde yatayda 18 delik var; kişi benzerliği zayıf olabilir (22+ önerilir).
 - **BİLGİ**: Sayısal ölçütler sağlandı. Bu bir simülasyon sonucudur; fiziksel baskıyla doğrulanmadı.
 
@@ -13,6 +14,8 @@
 |---|---|
 | Büyütme | 3,273 |
 | Işık açıklığı | 3,5 mm |
+| Altlık yüksekliği (ayrı parça, siz sağlarsınız) | 150 mm |
+| Portrenin alt kenarı, masadan yükseklik | 44 mm |
 | Yarı gölge, duvarda (geometrik) | 7,955 mm |
 | Yarı gölge, heykel düzlemi karşılığı | 2,431 mm |
 | Dış kenar %10-90 geçişi (ışın takibi) | 5,070 mm |

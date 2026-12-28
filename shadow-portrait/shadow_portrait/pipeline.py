@@ -210,6 +210,18 @@ def geometry_report(d):
                 panel_taban_icinde=bool(y[0] > q["front"] and y[1] < q["back"] + 1))
 
 
+def image_bottom(d):
+    """Portre penceresinin alt kenarının masadan yüksekliği (mm). Heykel `riser` kadar yüksekte durur."""
+    p = d.p
+    return p.riser + p.light_height - p.magnification * (p.light_height - d.form.window.bounds[1])
+
+
+def riser_back(d):
+    """Altlığın heykel merkezinden duvara doğru en fazla uzanabileceği mesafe (mm); fazlası ışığı keser."""
+    p, w0 = d.p, d.form.window.bounds[1]
+    return p.light_distance * w0 / max(p.light_height - w0, 1e-6)
+
+
 def verdict(d, sim, geo=None):
     """Kullanıcıya gösterilen dürüst uygunluk listesi: (seviye, mesaj)."""
     m, p, out = sim["metrics"], d.p, []
@@ -217,6 +229,14 @@ def verdict(d, sim, geo=None):
     if d.target.clipped > .02:
         add("HATA", f"Yüz alanının %{100 * d.target.clipped:.0f} kadarı bu formun penceresine sığmıyor. "
                     "Yakınlaştırmayı azaltın, 'kolaj' yerleşimini veya başka bir form seçin.")
+    if d.form.key != "plaka":
+        low, need = image_bottom(d), d.p.riser - image_bottom(d)
+        if low < 0:
+            add("HATA", f"Portrenin alt {-low:.0f} mm'lik kısmı duvara değil masaya düşer. Altlık yüksekliğini en az "
+                        f"{int(-(-need // 10) * 10)} mm yapın ya da LED'i alçaltın.")
+        elif need > 0:
+            add("BİLGİ", f"Heykel en az {int(-(-need // 10) * 10)} mm yüksek bir altlıkta durmalı; altlık heykel merkezinden "
+                         f"duvara doğru en çok {riser_back(d):.0f} mm uzanabilir.")
     if m["yuz_sayisi"]:
         h = m["hucre_yuz"]
         if h < 14:

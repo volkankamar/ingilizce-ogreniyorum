@@ -179,6 +179,8 @@ def markdown(d, r):
     x += [f"- **{a}**: {b}" for a, b in r["hukum"]]
     x += ["", "## Optik düzen", "", "| Değer | |", "|---|---|",
           f"| Büyütme | {f(p.magnification)} |", f"| Işık açıklığı | {n_(p.source_diameter)} mm |",
+          f"| Altlık yüksekliği (ayrı parça, siz sağlarsınız) | {f(p.riser, 0)} mm |",
+          f"| Portrenin alt kenarı, masadan yükseklik | {f(P.image_bottom(d), 0)} mm |",
           f"| Yarı gölge, duvarda (geometrik) | {f(p.wall_blur)} mm |",
           f"| Yarı gölge, heykel düzlemi karşılığı | {f(p.object_blur)} mm |",
           f"| Dış kenar %10-90 geçişi (ışın takibi) | {f(r['kenar'])} mm |",

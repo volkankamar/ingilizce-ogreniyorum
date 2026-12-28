@@ -205,11 +205,11 @@ def test_turkish_path_image(tmp_path):
 
 def test_gui_full_flow(tmp_path, monkeypatch):
     pytest.importorskip("PySide6")
-    from PySide6.QtWidgets import QApplication, QFileDialog
+    from PySide6.QtWidgets import QFileDialog
     from PySide6.QtGui import QDesktopServices
-    from shadow_portrait.gui import CSS, Main
+    from shadow_portrait.gui import CSS, Main, application
     import time
-    app = QApplication.instance() or QApplication([])
+    app = application()
     app.setStyleSheet(CSS)
     w = Main()
     w.show()
@@ -242,6 +242,7 @@ def test_gui_full_flow(tmp_path, monkeypatch):
     w.widgets["contrast"].setValue(2.0)
     assert not w.exp.isEnabled()                # eski sonuç dışa aktarılamaz
     w.close()
+    __import__("shiboken6").delete(w)
 
 
 def test_real_photo_face_survives():
@@ -290,9 +291,8 @@ def test_gui_mark_face():
     pytest.importorskip("PySide6")
     from PySide6.QtCore import QPoint, Qt
     from PySide6.QtTest import QTest
-    from PySide6.QtWidgets import QApplication
-    from shadow_portrait.gui import Main
-    app = QApplication.instance() or QApplication([])
+    from shadow_portrait.gui import Main, application
+    app = application()
     w = Main()
     w.show()
     w.set_image(samples.family_image(), "örnek")
@@ -306,3 +306,26 @@ def test_gui_mark_face():
     QTest.mouseClick(w.photo, Qt.RightButton, Qt.NoModifier, c)
     assert len(w.params().faces) == n
     w.close()
+    __import__("shiboken6").delete(w)
+
+
+def test_shadow_falling_on_table_is_reported(family):
+    """Altlık yoksa portrenin altı masaya düşer; yazılım bunu HATA olarak bildirmeli."""
+    for h, bad in ((0.0, True), (150.0, False)):
+        d = P.build(family, Params(form="spiral", layout="kolaj", riser=h), quiet, hw=False)
+        v = P.verdict(d, P.simulate(d, samples=8))
+        assert any(k == "HATA" and "masaya" in t for k, t in v) == bad
+        assert (P.image_bottom(d) < 0) == bad and P.riser_back(d) > d.p.base_depth / 2
+
+
+def test_gui_exits_cleanly():
+    """Pencere kapatılınca süreç çökmeden bitmeli (çıkış kodu 0)."""
+    pytest.importorskip("PySide6")
+    import subprocess
+    import sys
+    code = ("from PySide6.QtCore import QTimer; from PySide6.QtWidgets import QApplication; from shadow_portrait import gui\n"
+            "s = gui.Main.show\n"
+            "gui.Main.show = lambda w: (s(w), QTimer.singleShot(300, w.close))\n"
+            "raise SystemExit(gui.run())")
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stderr[-500:]

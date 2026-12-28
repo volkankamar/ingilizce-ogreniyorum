@@ -72,7 +72,9 @@ Kolay yol: paketteki `tabla_*.3mf` dosyalarını dilimleyicide açın. Parçalar
 5. Kabloyu kolun yan oluğundan taban içine, sürücüye ve arka delikten dışarı alın.
 6. Kolu kanala yerleştirin, alt kapağı vidalayın, kol kilidini yarım sıkın.
 7. Panelleri yuvalarına bastırın. Spiral'de `panel_1` LED tarafında, `panel_2` arkada.
-8. Açıklık ile heykel ön yüzü arası **220 mm**, açıklık merkezi masadan **110 mm** olacak şekilde ayarlayıp sıkın.
+8. Açıklık ile heykel ön yüzü arası **220 mm**, açıklık merkezi taban altından **110 mm** olacak şekilde ayarlayıp sıkın.
+9. Heykeli LED ayağıyla birlikte raporda yazan yükseklikte (varsayılan 150 mm) bir **altlığa** koyun; yoksa portrenin altı duvara değil
+   masaya düşer. Altlık LED ayağını da taşımalı, heykelin arkasında ise raporda yazan mesafeyi aşmamalıdır, aşarsa ışığı keser.
 
 Spiral'de arka panel ışık konisi nedeniyle büyüktür: gerçek toplam ölçü ~231 mm yükseklik ve ~165 mm genişliktir.
 

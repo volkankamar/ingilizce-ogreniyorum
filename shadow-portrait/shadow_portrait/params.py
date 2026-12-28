@@ -38,6 +38,7 @@ class Params:
     # --- optik ---
     light_distance: float = 220.0  # LED açıklığı -> heykel nominal düzlemi (y=0)
     light_height: float = 110.0
+    riser: float = 150.0          # heykelin altına konan altlık (kutu/raf) yüksekliği, ayrı parça
     light_x: float = 0.0
     source_diameter: float = 3.5   # açıklık (aperture) çapı
     wall_distance: float = 500.0   # heykel -> duvar

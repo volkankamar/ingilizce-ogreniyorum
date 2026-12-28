@@ -26,6 +26,7 @@
   "min_hole": 0.9,
   "light_distance": 220.0,
   "light_height": 110.0,
+  "riser": 150.0,
   "light_x": 0.0,
   "source_diameter": 3.5,
   "wall_distance": 500.0,

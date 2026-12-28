@@ -5,6 +5,7 @@ import sys
 import traceback
 from dataclasses import replace
 import numpy as np
+import shiboken6
 from PySide6.QtCore import QObject, Qt, QThread, QTimer, QUrl, Signal
 from PySide6.QtGui import QColor, QDesktopServices, QImage, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDoubleSpinBox, QFileDialog, QFormLayout, QGroupBox,
@@ -264,6 +265,7 @@ class Main(QMainWindow):
         f = self._group(v, "3. Işık ve duvar")
         self._num(f, "light_distance", "LED - heykel", 80, 245, 5)
         self._num(f, "light_height", "LED yüksekliği", 50, 284, 5)
+        self._num(f, "riser", "Altlık yüksekliği", 0, 400, 10, 0, " mm", "Heykelin altına koyacağınız kutu veya raf. Alçaksa portrenin altı masaya düşer")
         self._num(f, "wall_distance", "Heykel - duvar", 100, 3000, 25)
         self._num(f, "source_diameter", "Işık açıklığı çapı", .3, 8, .5, 1, tip="Küçük: keskin noktalar. Büyük: yumuşak gri tonlar.")
         self._num(f, "lumens", "Işık akısı (varsayım)", 1, 300, 5, 0, " lm")
@@ -515,9 +517,21 @@ class Main(QMainWindow):
         e.accept()
 
 
+_app = None
+
+
+def application():
+    """Tek QApplication; süreç boyunca modülde tutulur."""
+    global _app
+    _app = QApplication.instance() or QApplication(sys.argv[:1])
+    return _app
+
+
 def run():
-    app = QApplication.instance() or QApplication(sys.argv)
+    app = application()
     app.setStyleSheet(CSS)
     w = Main()
     w.show()
-    return app.exec()
+    code = app.exec()
+    shiboken6.delete(w)     # silmeyi çöp toplayıcıya bırakmak kapanışta çökmeye yol açıyor
+    return code

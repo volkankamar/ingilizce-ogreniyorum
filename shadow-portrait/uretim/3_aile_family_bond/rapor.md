@@ -4,6 +4,7 @@
 
 ## Uygunluk
 
+- **BİLGİ**: Heykel en az 110 mm yüksek bir altlıkta durmalı; altlık heykel merkezinden duvara doğru en çok 147 mm uzanabilir.
 - **UYARI**: En küçük yüzde yatayda 18 delik var; kişi benzerliği zayıf olabilir (22+ önerilir).
 - **UYARI**: Işık kapalıyken de portre tam karşıdan seçilebilir (benzerlik 0.62). Daha soyut görünüm için Spiral formunu kullanın.
 - **UYARI**: 198 mm2 dik sarkma var; dilimleyicide destek açın.
@@ -15,6 +16,8 @@
 |---|---|
 | Büyütme | 3,273 |
 | Işık açıklığı | 3,5 mm |
+| Altlık yüksekliği (ayrı parça, siz sağlarsınız) | 150 mm |
+| Portrenin alt kenarı, masadan yükseklik | 44 mm |
 | Yarı gölge, duvarda (geometrik) | 7,955 mm |
 | Yarı gölge, heykel düzlemi karşılığı | 2,431 mm |
 | Dış kenar %10-90 geçişi (ışın takibi) | 5,675 mm |
