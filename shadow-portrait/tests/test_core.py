@@ -329,3 +329,46 @@ def test_gui_exits_cleanly():
             "raise SystemExit(gui.run())")
     r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60)
     assert r.returncode == 0, r.stderr[-500:]
+
+
+@pytest.mark.parametrize("kw", [{}, dict(width=190, base_width=190, total_height=255, light_distance=245, light_height=130),
+                                dict(riser=110, light_distance=180)])
+def test_stand_is_valid(kw):
+    """Altlık: kapalı, tek gövde, tablaya sığar, heykelle çakışmaz, ışığı kesmez, desteksiz basılır."""
+    from shadow_portrait import hardware, stand
+    from shadow_portrait.forms import build_form
+    from shadow_portrait.geometry import overhang, to_arrays
+    from shadow_portrait.optics import Scene
+    p = Params(form="spiral", **kw)
+    form, parts = build_form(p), stand.build(p)
+    hw = hardware.all_hardware(p, form)
+    foot = hw["led_kol"].bounding_box()
+    o = stand.dims(p)
+    assert o["y0"] < foot[1] and o["y1"] > stand.layout(p)["back"]
+    for n, m in parts.items():
+        v, f = to_arrays(m)
+        e = np.sort(f[:, [0, 1, 1, 2, 2, 0]].reshape(-1, 2), 1)
+        assert (np.unique(e, axis=0, return_counts=True)[1] == 2).all(), n
+        assert all((m ^ h).volume() < .01 for h in hw.values()), n
+        assert max(np.ptp(v, axis=0)) < p.bed - 4
+        assert "damar" in n or len(m.decompose()) == 1
+    assert (parts["altlik_on"] ^ parts["altlik_arka"]).volume() < .01
+    # üst damar olukları ikinci renkle dolu, yan damarlar bir çizgiden sığ; kalan yalnız vida/pim delikleri
+    assert stand.GROOVE < .42
+    ori = stand.oriented(stand.build(p, side_grain=False))
+    assert sum(overhang(ori[n] + ori[n + "_damar"]) for n in ("altlik_on", "altlik_arka")) < 400
+    # açıklıktan portre penceresinin her noktasına giden ışınlar duvara kadar altlığa değmez
+    x0, z0, x1, z1 = form.window.bounds
+    X, Z = np.meshgrid(np.linspace(x0, x1, 60), np.linspace(z0, z1, 60))
+    r = p.source_diameter / 2
+    s = Scene([to_arrays(m) for m in parts.values()])
+    for dx, dz in ((0, 0), (0, r), (0, -r), (r, 0), (-r, 0)):
+        a = np.array([dx, -p.light_distance, p.light_height + dz])
+        d = np.c_[X.ravel(), np.zeros(X.size), Z.ravel()] - a
+        assert not s.occluded(np.broadcast_to(a, d.shape), d * p.magnification).any()
+
+
+def test_stand_rejects_impossible():
+    from shadow_portrait import stand
+    with pytest.raises(ValueError, match="Altlık"):
+        stand.build(Params(form="spiral", riser=20.0))

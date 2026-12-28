@@ -16,7 +16,7 @@
 |---|---|
 | Büyütme | 3,273 |
 | Işık açıklığı | 3,5 mm |
-| Altlık yüksekliği (ayrı parça, siz sağlarsınız) | 150 mm |
+| Altlık yüksekliği (`altlik` klasöründeki parçalar) | 150 mm |
 | Portrenin alt kenarı, masadan yükseklik | 44 mm |
 | Yarı gölge, duvarda (geometrik) | 7,955 mm |
 | Yarı gölge, heykel düzlemi karşılığı | 2,431 mm |

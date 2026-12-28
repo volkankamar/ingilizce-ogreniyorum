@@ -15,6 +15,8 @@ DENSITY = dict(PLA=1.24, PETG=1.27)
 
 
 def color(n):
+    if n.startswith("altlik"):
+        return DARKW if n.endswith("damar") else WALNUT
     return COLORS.get(n, BLACK if n.startswith("panel") else GREY)
 
 
@@ -179,7 +181,7 @@ def markdown(d, r):
     x += [f"- **{a}**: {b}" for a, b in r["hukum"]]
     x += ["", "## Optik düzen", "", "| Değer | |", "|---|---|",
           f"| Büyütme | {f(p.magnification)} |", f"| Işık açıklığı | {n_(p.source_diameter)} mm |",
-          f"| Altlık yüksekliği (ayrı parça, siz sağlarsınız) | {f(p.riser, 0)} mm |",
+          f"| Altlık yüksekliği (`altlik` klasöründeki parçalar) | {f(p.riser, 0)} mm |",
           f"| Portrenin alt kenarı, masadan yükseklik | {f(P.image_bottom(d), 0)} mm |",
           f"| Yarı gölge, duvarda (geometrik) | {f(p.wall_blur)} mm |",
           f"| Yarı gölge, heykel düzlemi karşılığı | {f(p.object_blur)} mm |",
@@ -262,6 +264,12 @@ def write_package(d, out, log=print, quick=False, stl=True, result=None):
     if "taban_govde" in parts:
         save_image(os.path.join(out, "heykel.png"), np.hstack([product_render(d), product_render(d, azim=150, target=(0, 0, 105))]))
         drawings(d, out)
+    if stl and "taban_govde" in parts and P.image_bottom(d) < d.p.riser:
+        from . import stand
+        try:
+            stand.write(d.p, os.path.join(out, "altlik"), log)
+        except ValueError as e:                         # heykel yine üretilebilir; altlığı kullanıcı sağlar
+            log(str(e))
     with open(os.path.join(out, "rapor.md"), "w", encoding="utf-8") as h:
         h.write(markdown(d, r))
     js = dict(olcutler=r["sim"]["metrics"], geometri=r["geo"], hassasiyet=r.get("hassasiyet"),

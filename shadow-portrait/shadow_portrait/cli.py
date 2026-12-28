@@ -1,4 +1,4 @@
-"""Komut satırı: python -m shadow_portrait [arayuz | uret | toplu | test-seti | ornek]"""
+"""Komut satırı: python -m shadow_portrait [arayuz | uret | toplu | altlik | test-seti | ornek]"""
 from __future__ import annotations
 import argparse
 import json
@@ -73,6 +73,10 @@ def main(argv=None):
     u.add_argument("foto")
     b = sub.add_parser("toplu", help="JSON sipariş listesinden toplu üretim: [{foto, cikti, ayarlar}]")
     b.add_argument("liste")
+    s_ = sub.add_parser("altlik", help="kayıtlı proje için ceviz görünümlü altlık")
+    s_.add_argument("proje", help="proje.shadow.json")
+    s_.add_argument("--yukseklik", type=float, help="mm; verilmezse projedeki değer")
+    s_.add_argument("--cikti", default="cikti/altlik")
     t = sub.add_parser("test-seti", help="küçük optik test numunesi")
     t.add_argument("--isim", default="AİLEM")
     t.add_argument("--foto")
@@ -97,6 +101,12 @@ def main(argv=None):
             return run()
         if a.cmd == "test-seti":
             return test_kit(a.cikti, a.isim, a.foto)
+        if a.cmd == "altlik":
+            from . import stand
+            p = Params.load(a.proje)
+            p.riser = a.yukseklik or p.riser
+            stand.write(p, a.cikti)
+            return 0
         if a.cmd == "toplu":
             code = 0
             with open(a.liste, encoding="utf-8") as h:

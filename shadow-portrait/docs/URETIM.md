@@ -73,10 +73,28 @@ Kolay yol: paketteki `tabla_*.3mf` dosyalarını dilimleyicide açın. Parçalar
 6. Kolu kanala yerleştirin, alt kapağı vidalayın, kol kilidini yarım sıkın.
 7. Panelleri yuvalarına bastırın. Spiral'de `panel_1` LED tarafında, `panel_2` arkada.
 8. Açıklık ile heykel ön yüzü arası **220 mm**, açıklık merkezi taban altından **110 mm** olacak şekilde ayarlayıp sıkın.
-9. Heykeli LED ayağıyla birlikte raporda yazan yükseklikte (varsayılan 150 mm) bir **altlığa** koyun; yoksa portrenin altı duvara değil
-   masaya düşer. Altlık LED ayağını da taşımalı, heykelin arkasında ise raporda yazan mesafeyi aşmamalıdır, aşarsa ışığı keser.
+9. Heykeli LED ayağıyla birlikte altlığın üstüne, koyu köşe işaretlerinin arasına koyun; yoksa portrenin altı duvara değil
+   masaya düşer. Kendi kutunuzu kullanacaksanız raporda yazan yükseklik ve arka uzantı sınırına uyun.
 
 Spiral'de arka panel ışık konisi nedeniyle büyüktür: gerçek toplam ölçü ~231 mm yükseklik ve ~165 mm genişliktir.
+
+## Altlık
+
+`altlik` klasöründedir; tek başına da üretilir: `baslat.bat altlik proje.shadow.json --yukseklik 150 --cikti altlik`.
+Fiziksel olarak basılıp denenmedi.
+
+| | 150 mm heykel | 190 mm heykel |
+|---|---|---|
+| Genişlik x derinlik x yükseklik | 174 x 360 x 150 mm | 214 x 371 x 150 mm |
+| Plastik (tam dolu üst sınır) | ~770 g | ~900 g |
+
+1. `altlik_on` ve `altlik_arka` ayrı tablalarda, **ters** (damarlı yüz tablada), desteksiz basılır. Katman 0,20-0,24, 3 duvar, %15 dolgu,
+   en ince duvar 2 mm. Köşe kalkmasına karşı tablayı temizleyin; ön parçada kenarlık (brim) için yalnız 5 mm yer var.
+2. Koyu damar ikinci renktir: gövde ve `_damar` parçasını 3MF içinde aynı konumda bırakın. Renk değişimi yalnız ilk 0,6 mm'dedir.
+3. İki parçayı koni pimlerden hizalayın, alttan girerek 4 adet M4 x 16 cıvata, pul ve somunla sıkın.
+4. Alttaki sekiz köşe yüzeyine 2-3 mm kauçuk ayak yapıştırın. Altlığın altı açıktır.
+5. Kabloyu heykelin arkasındaki delikten içeri, altlığın arka alt ağzından dışarı alın. LED sürücüsü taban içinde kalır.
+6. Heykelin ve LED ayağının altına ince kaymaz bant koyun.
 
 ## Isı ve güvenlik
 
