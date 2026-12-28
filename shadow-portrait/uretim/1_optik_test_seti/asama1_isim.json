@@ -1,0 +1,12 @@
+{
+ "ssim_ham": 0.9253,
+ "ssim": 0.9047,
+ "benzerlik": 0.9844,
+ "rms_hata": 0.104,
+ "kontrol_ssim_duz": 0.0154,
+ "kontrol_ssim_ayna": 0.6584,
+ "siluet_iou": 0.962,
+ "kontrast_orani": 56.7552,
+ "yuz_sayisi": 0,
+ "kopru": 1
+}

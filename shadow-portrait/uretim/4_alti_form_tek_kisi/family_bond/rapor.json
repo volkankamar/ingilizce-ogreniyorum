@@ -1,0 +1,181 @@
+{
+ "olcutler": {
+  "ssim_ham": 0.3026,
+  "ssim": 0.8491,
+  "benzerlik": 0.9832,
+  "rms_hata": 0.0744,
+  "kontrol_ssim_duz": 0.3881,
+  "kontrol_ssim_ayna": 0.3936,
+  "siluet_iou": 0.8433,
+  "kontrast_orani": 7.4069,
+  "yuz_sayisi": 1,
+  "yuz_detay": 0.921,
+  "yuz_detay_en_dusuk": 0.921,
+  "yuz_algilanan": 1,
+  "hucre_yuz": 32.256
+ },
+ "geometri": {
+  "parcalar": {
+   "panel_1": {
+    "ucgen": 106914,
+    "kapali": true,
+    "govde_sayisi": 1,
+    "hacim_cm3": 65.95,
+    "olcu_mm": [
+     151.6,
+     20.4,
+     205.2
+    ],
+    "sigar": true
+   },
+   "taban_govde": {
+    "ucgen": 16858,
+    "kapali": true,
+    "govde_sayisi": 1,
+    "hacim_cm3": 133.73,
+    "olcu_mm": [
+     150.0,
+     120.0,
+     30.0
+    ],
+    "sigar": true
+   },
+   "taban_damar": {
+    "ucgen": 14360,
+    "kapali": true,
+    "govde_sayisi": 26,
+    "hacim_cm3": 1.85,
+    "olcu_mm": [
+     146.0,
+     116.0,
+     0.6
+    ],
+    "sigar": true
+   },
+   "taban_kapak": {
+    "ucgen": 1760,
+    "kapali": true,
+    "govde_sayisi": 1,
+    "hacim_cm3": 40.47,
+    "olcu_mm": [
+     143.5,
+     113.5,
+     2.5
+    ],
+    "sigar": true
+   },
+   "led_kol": {
+    "ucgen": 472,
+    "kapali": true,
+    "govde_sayisi": 1,
+    "hacim_cm3": 29.81,
+    "olcu_mm": [
+     16.0,
+     240.0,
+     25.0
+    ],
+    "sigar": true
+   },
+   "led_dikme": {
+    "ucgen": 228,
+    "kapali": true,
+    "govde_sayisi": 1,
+    "hacim_cm3": 7.76,
+    "olcu_mm": [
+     120.8,
+     12.0,
+     6.0
+    ],
+    "sigar": true
+   },
+   "led_baslik": {
+    "ucgen": 800,
+    "kapali": true,
+    "govde_sayisi": 1,
+    "hacim_cm3": 6.63,
+    "olcu_mm": [
+     28.0,
+     28.0,
+     23.2
+    ],
+    "sigar": true
+   },
+   "led_arka_kapak": {
+    "ucgen": 972,
+    "kapali": true,
+    "govde_sayisi": 1,
+    "hacim_cm3": 4.76,
+    "olcu_mm": [
+     28.0,
+     25.5,
+     28.0
+    ],
+    "sigar": true
+   },
+   "aciklik": {
+    "ucgen": 272,
+    "kapali": true,
+    "govde_sayisi": 1,
+    "hacim_cm3": 0.38,
+    "olcu_mm": [
+     22.0,
+     22.0,
+     0.8
+    ],
+    "sigar": true
+   },
+   "isik_maskesi": {
+    "ucgen": 4840,
+    "kapali": true,
+    "govde_sayisi": 1,
+    "hacim_cm3": 12.47,
+    "olcu_mm": [
+     49.8,
+     49.8,
+     54.8
+    ],
+    "sigar": true
+   }
+  },
+  "toplam_olcu_mm": [
+   151.63598621058273,
+   120.0,
+   221.19975348138723
+  ],
+  "cakisma_mm3": {},
+  "sarkma_mm2": {
+   "panel_1": 197.6
+  },
+  "panel_y": [
+   -8.0,
+   12.4
+  ],
+  "led_ayar_araligi_mm": [
+   180,
+   252
+  ],
+  "panel_taban_icinde": true
+ },
+ "hassasiyet": null,
+ "baski": null,
+ "soyutluk": {
+  "LED konumu": 0.959,
+  "Karşıdan 1,5 m": 0.661,
+  "20° yandan": 0.35,
+  "40° yandan": 0.053
+ },
+ "uygunluk": [
+  [
+   "UYARI",
+   "Işık kapalıyken de portre tam karşıdan seçilebilir (benzerlik 0.66). Daha soyut görünüm için Spiral formunu kullanın."
+  ],
+  [
+   "UYARI",
+   "198 mm2 dik sarkma var; dilimleyicide destek açın."
+  ],
+  [
+   "BİLGİ",
+   "Sayısal ölçütler sağlandı. Bu bir simülasyon sonucudur; fiziksel baskıyla doğrulanmadı."
+  ]
+ ]
+}

@@ -1,0 +1,8 @@
+uretim/ozel/
+cikti/
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
